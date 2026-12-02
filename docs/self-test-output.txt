@@ -1,0 +1,90 @@
+/home/node/.local/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+== 0. 应用启动与种子装载 ==
+  PASS  GET /health 200
+  PASS  health 根桥=1
+  PASS  POST /api/reset 200
+  PASS  种子 7 台交换机
+  PASS  种子 8 条链路
+  PASS  种子 5 个终端
+== 1. 初始树：最低代价 + 自定义 tie-break 结果 ==
+  PASS  SW4 根端口=1 经 SW2 走旧线
+  PASS  SW4 p2(新线) 为阻塞端口
+  PASS  SW3 根端口=1 经根桥；p2/p3 阻塞
+  PASS  SW5 根端口=1 经 SW6；p3 用于 SW7 子树；p2 阻塞
+  PASS  SW7 唯一上联根端口=1 经 SW5
+  PASS  树含 6 条边且为预期集合
+  PASS  L-NEW-LINE 初态不在树中
+  PASS  L-SW3-SW5 初态不在树中
+== 2. tie-break 规则（自定义拓扑，API + 引擎直算） ==
+  PASS  提交 tie-break 拓扑 200
+  PASS  同价比上游交换机编号：SW4 选 SW2/p1(L3A)
+  PASS  上游相同比本地端口号：SW5 选 p1(L5A)
+  PASS  引擎直算 SW4 父=2/口=1
+  PASS  引擎直算 SW5 父=2/口=1
+== 3. 拓扑校验 ==
+  PASS  根桥不存在 -> 422
+  PASS  端口重复占用 -> 422 port_conflict
+  PASS  初始拓扑不连通 -> 422 topology_disconnected
+== 4. 基线：冷帧泛洪 -> 反向学习 -> 热帧命中 ==
+  PASS  冷帧 HTTP 200
+  PASS  冷帧送达（实收口 SW5:p10）
+  PASS  冷帧遍历全部 7 台交换机
+  PASS  SW4 冷帧决策=flood 且学到 A@p10
+  PASS  SW4 泛洪出口含旧线 p1(L-OLD) 与同机工位B p11
+  PASS  SW3 从 p1 入、唯一树口即入端口 -> 泛洪无出口（阻塞口 p2/p3 不泛洪）
+  PASS  目的 B 经 SW5:p10 泛洪交付
+  PASS  SW7 也被泛洪到达并从仓储口 p10 送出（非目的终端）
+  PASS  阻塞链路 L-NEW / L-SW3-SW5 的端口从未出现在泛洪口
+  PASS  反向帧 HTTP 200
+  PASS  反向帧送达 SW4:p10
+  PASS  反向帧沿旧树 [5,6,2,4] 全程单播、无泛洪
+  PASS  热帧 A->B 全程单播命中
+  PASS  基线后关键条目：SW2-A@p2 / SW2-B@p3 / SW4-B@p1 / SW1-A@p1 / SW3-A@p1
+== 5. 失联保护：切断仓储唯一上联必须 409 且状态不变 ==
+  PASS  切断 L-WH-UPLINK -> 409
+  PASS  错误码 would_disconnect 且受影响交换机=[7]
+  PASS  退回后 L-WH 仍 up 且仍在树中
+  PASS  退回后 MAC 表未变（SW7 仍有 A@p1）
+  PASS  断开不存在的链路 -> 404
+== 6. 正式切线：断开旧线，树切换 + MAC 条目定向调和 ==
+  PASS  切断 L-OLD-LINE -> 200 changed
+  PASS  调和删除 4 条下一跳已变条目
+  PASS  SW4-B: 旧 p1 -> 新规范 p2（已变，须重学）
+  PASS  SW1-A: 旧 p1 -> 新 p2；SW2-A: 旧 p2 -> 新 p1；SW3-A: 旧 p1 -> 新 p2
+  PASS  7 条下一跳未变条目保留（SW2-B@p3/SW6-B@p2/SW5-B@p10/SW6-A@p1/SW5-A@p1/SW7-A@p1/SW4-A@p10）
+  PASS  新树 SW4 根端口=p2 经 SW3 走新线（root_cost=5）
+  PASS  新树 L-NEW 入树、L-OLD 已 down 且不在树
+  PASS  SW3 树端口变为 [1,2]，仅 p3 阻塞
+  PASS  新树路径 A<->B 为 [4,3,1,2,6,5]
+== 7. 切线后首帧：必须送达；泛洪与命中混合 ==
+  PASS  切线首帧 HTTP 200
+  PASS  ★切线后首帧送达★ 实收口 SW5:p10
+  PASS  处理顺序与决策 = SW4 flood / SW3 flood / SW1 flood / SW2 uni / SW6 uni / SW5 uni
+  PASS  交付路径逐跳端口标注正确（含父端本地端口）
+  PASS  SW4 目的 B 查表未命中（旧条目已调和删除）-> 泛洪
+  PASS  ★泛洪从新线 SW4:p2(L-NEW-LINE) 出去，并从 p11 送到同机工位B
+  PASS  SW3/SW1 泛洪出口分别为朝根的 p1(L-ROOT-B) / p1(L-ROOT-A)
+  PASS  SW2 上未变的 B@p3 条目继续命中 -> 单播 p3
+  PASS  SW6 上 B@p2 继续命中 -> 单播 p2
+  PASS  SW5 上 B@p10 本地条目命中 -> 交付 p10
+  PASS  已变条目重新学习：SW3-A learned@p2、SW1-A learned@p2、SW2-A learned@p1（调和时已删除旧条目）
+  PASS  未变条目学习动作仅 refreshed（SW6-A@p1 / SW5-A@p1 / SW4-A@p10）
+  PASS  切线首帧泛洪口不包含任何 down/阻塞链路端口
+== 8. 切线后第二帧 B->A：新树全程单播 ==
+  PASS  第二帧送达 SW4:p10
+  PASS  新树路径 [5,6,2,1,3,4] 且 6 跳全部 unicast、零泛洪
+  PASS  SW4 重新学到 B@p2（新线侧）
+== 9. 恢复旧线：树归位，调和后帧仍送达 ==
+  PASS  恢复旧线 -> 200 changed
+  PASS  恢复后树边集合回到初始 6 条
+  PASS  恢复后 SW4 根端口回到 p1 经 SW2/L-OLD
+  PASS  恢复调和再次处理已变条目（removed_count>=1）
+  PASS  恢复后首帧仍送达 SW5:p10
+== 10. 帧输入校验 ==
+  PASS  未登记源 MAC -> 404 unknown_mac
+  PASS  源目相同 -> 422 same_mac
+  PASS  非法 MAC -> 422 invalid_mac
+
+结果：74 通过 / 0 失败
+全部自测断言通过 ✅

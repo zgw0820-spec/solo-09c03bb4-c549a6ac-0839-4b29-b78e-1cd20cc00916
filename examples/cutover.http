@@ -1,0 +1,93 @@
+### 厂区换线二层转发演练 —— VS Code REST Client / JetBrains HTTP Client 请求
+### 先启动：docker compose up --build  或  uvicorn app.main:app --port 8000
+@baseUrl = http://127.0.0.1:8000
+
+### 0. 健康检查
+GET {{baseUrl}}/health
+
+### 1. 装载种子拓扑
+POST {{baseUrl}}/api/topology/load-seed
+
+### 2. 查看拓扑与生成树
+GET {{baseUrl}}/api/topology
+
+### 3. 冷帧：A(一产线SW4:p10) -> B(二产线SW5:p10)，未知目的沿旧树泛洪
+POST {{baseUrl}}/api/frames
+Content-Type: application/json
+
+{
+  "src_mac": "02:00:00:01:00:01",
+  "dst_mac": "02:00:00:02:00:01",
+  "note": "baseline-cold-flood"
+}
+
+### 4. 反向帧：B -> A，学习回程
+POST {{baseUrl}}/api/frames
+Content-Type: application/json
+
+{
+  "src_mac": "02:00:00:02:00:01",
+  "dst_mac": "02:00:00:01:00:01",
+  "note": "baseline-reverse-learn"
+}
+
+### 5. 热帧：A -> B 全程命中
+POST {{baseUrl}}/api/frames
+Content-Type: application/json
+
+{
+  "src_mac": "02:00:00:01:00:01",
+  "dst_mac": "02:00:00:02:00:01",
+  "note": "baseline-warm-unicast"
+}
+
+### 6. 失联保护：切断仓储唯一上联（预期 409 would_disconnect，状态回退）
+POST {{baseUrl}}/api/links/L-WH-UPLINK/disconnect
+
+### 7. 正式切线：断开旧线 L-OLD-LINE（允许，树切换到 L-NEW-LINE）
+POST {{baseUrl}}/api/links/L-OLD-LINE/disconnect
+
+### 8. 切线后首帧：必须送达；观察 SW4 泛洪口 SW4:p2(L-NEW-LINE) 与后续命中跳
+POST {{baseUrl}}/api/frames
+Content-Type: application/json
+
+{
+  "src_mac": "02:00:00:01:00:01",
+  "dst_mac": "02:00:00:02:00:01",
+  "note": "cutover-first-frame-must-deliver"
+}
+
+### 9. 切线后第二帧：新树全程单播
+POST {{baseUrl}}/api/frames
+Content-Type: application/json
+
+{
+  "src_mac": "02:00:00:02:00:01",
+  "dst_mac": "02:00:00:01:00:01",
+  "note": "cutover-second-frame-unicast"
+}
+
+### 10. 恢复旧线
+POST {{baseUrl}}/api/links/L-OLD-LINE/restore
+
+### 11. MAC 表
+GET {{baseUrl}}/api/mac-table
+
+### 12. 提交自定义拓扑（验证 tie-break：同价先比上游交换机编号，再比本地端口号）
+POST {{baseUrl}}/api/topology
+Content-Type: application/json
+
+{
+  "name": "tie-break 演示",
+  "root": 1,
+  "switches": [{"id": 1}, {"id": 2}, {"id": 3}, {"id": 4}, {"id": 5}],
+  "links": [
+    {"id": "L1", "cost": 1, "a": {"switch": 1, "port": 1}, "b": {"switch": 2, "port": 1}},
+    {"id": "L2", "cost": 1, "a": {"switch": 1, "port": 2}, "b": {"switch": 3, "port": 1}},
+    {"id": "L3A", "cost": 2, "a": {"switch": 2, "port": 2}, "b": {"switch": 4, "port": 1}},
+    {"id": "L3B", "cost": 2, "a": {"switch": 3, "port": 2}, "b": {"switch": 4, "port": 2}},
+    {"id": "L5A", "cost": 2, "a": {"switch": 2, "port": 3}, "b": {"switch": 5, "port": 1}},
+    {"id": "L5B", "cost": 2, "a": {"switch": 2, "port": 4}, "b": {"switch": 5, "port": 2}}
+  ],
+  "terminals": []
+}

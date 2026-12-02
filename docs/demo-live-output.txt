@@ -1,0 +1,4978 @@
+
+==================== 0. 健康检查 ====================
+
+$ GET /health
+{
+    "status": "ok",
+    "topology_loaded": true,
+    "root": 1,
+    "links": 8,
+    "terminals": 5,
+    "frame_seq": 0
+}
+[HTTP 200]
+
+==================== 1. 装载厂区换线种子拓扑（根桥 SW1，7 台交换机 / 8 条链路 / 5 个终端） ====================
+
+$ POST /api/topology/load-seed
+{
+    "name": "\u5382\u533a\u6362\u7ebf\u6f14\u7ec3-\u79cd\u5b50\u62d3\u6251",
+    "root": 1,
+    "loaded": true,
+    "switches": [
+        {
+            "id": 1,
+            "name": "ROOT-SW1-\u5382\u6838\u5fc3\u6839\u6865"
+        },
+        {
+            "id": 2,
+            "name": "LINE1-AGG-SW2-\u4e00\u4ea7\u7ebf\u6c47\u805a"
+        },
+        {
+            "id": 3,
+            "name": "LINE2-AGG-SW3-\u4e8c\u4ea7\u7ebf\u6c47\u805a"
+        },
+        {
+            "id": 4,
+            "name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165"
+        },
+        {
+            "id": 5,
+            "name": "LINE2-ACC-SW5-\u4e8c\u4ea7\u7ebf\u63a5\u5165"
+        },
+        {
+            "id": 6,
+            "name": "BACKUP-AGG-SW6-\u5907\u7528\u6c47\u805a"
+        },
+        {
+            "id": 7,
+            "name": "WH-ACC-SW7-\u4ed3\u50a8\u63a5\u5165"
+        }
+    ],
+    "links": [
+        {
+            "id": "L-AGG-B6",
+            "cost": 1,
+            "up": true,
+            "tree": true,
+            "a": {
+                "switch": 2,
+                "switch_name": "LINE1-AGG-SW2-\u4e00\u4ea7\u7ebf\u6c47\u805a",
+                "port": 3
+            },
+            "b": {
+                "switch": 6,
+                "switch_name": "BACKUP-AGG-SW6-\u5907\u7528\u6c47\u805a",
+                "port": 1
+            }
+        },
+        {
+            "id": "L-B6-SW5",
+            "cost": 1,
+            "up": true,
+            "tree": true,
+            "a": {
+                "switch": 6,
+                "switch_name": "BACKUP-AGG-SW6-\u5907\u7528\u6c47\u805a",
+                "port": 2
+            },
+            "b": {
+                "switch": 5,
+                "switch_name": "LINE2-ACC-SW5-\u4e8c\u4ea7\u7ebf\u63a5\u5165",
+                "port": 1
+            }
+        },
+        {
+            "id": "L-NEW-LINE",
+            "cost": 3,
+            "up": true,
+            "tree": false,
+            "a": {
+                "switch": 3,
+                "switch_name": "LINE2-AGG-SW3-\u4e8c\u4ea7\u7ebf\u6c47\u805a",
+                "port": 2
+            },
+            "b": {
+                "switch": 4,
+                "switch_name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165",
+                "port": 2
+            }
+        },
+        {
+            "id": "L-OLD-LINE",
+            "cost": 1,
+            "up": true,
+            "tree": true,
+            "a": {
+                "switch": 2,
+                "switch_name": "LINE1-AGG-SW2-\u4e00\u4ea7\u7ebf\u6c47\u805a",
+                "port": 2
+            },
+            "b": {
+                "switch": 4,
+                "switch_name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165",
+                "port": 1
+            }
+        },
+        {
+            "id": "L-ROOT-A",
+            "cost": 2,
+            "up": true,
+            "tree": true,
+            "a": {
+                "switch": 1,
+                "switch_name": "ROOT-SW1-\u5382\u6838\u5fc3\u6839\u6865",
+                "port": 1
+            },
+            "b": {
+                "switch": 2,
+                "switch_name": "LINE1-AGG-SW2-\u4e00\u4ea7\u7ebf\u6c47\u805a",
+                "port": 1
+            }
+        },
+        {
+            "id": "L-ROOT-B",
+            "cost": 2,
+            "up": true,
+            "tree": true,
+            "a": {
+                "switch": 1,
+                "switch_name": "ROOT-SW1-\u5382\u6838\u5fc3\u6839\u6865",
+                "port": 2
+            },
+            "b": {
+                "switch": 3,
+                "switch_name": "LINE2-AGG-SW3-\u4e8c\u4ea7\u7ebf\u6c47\u805a",
+                "port": 1
+            }
+        },
+        {
+            "id": "L-SW3-SW5",
+            "cost": 5,
+            "up": true,
+            "tree": false,
+            "a": {
+                "switch": 3,
+                "switch_name": "LINE2-AGG-SW3-\u4e8c\u4ea7\u7ebf\u6c47\u805a",
+                "port": 3
+            },
+            "b": {
+                "switch": 5,
+                "switch_name": "LINE2-ACC-SW5-\u4e8c\u4ea7\u7ebf\u63a5\u5165",
+                "port": 2
+            }
+        },
+        {
+            "id": "L-WH-UPLINK",
+            "cost": 1,
+            "up": true,
+            "tree": true,
+            "a": {
+                "switch": 5,
+                "switch_name": "LINE2-ACC-SW5-\u4e8c\u4ea7\u7ebf\u63a5\u5165",
+                "port": 3
+            },
+            "b": {
+                "switch": 7,
+                "switch_name": "WH-ACC-SW7-\u4ed3\u50a8\u63a5\u5165",
+                "port": 1
+            }
+        }
+    ],
+    "terminals": [
+        {
+            "mac": "02:00:00:00:00:04",
+            "name": "T-DUTY-\u503c\u73ed\u673a",
+            "switch": 2,
+            "switch_name": "LINE1-AGG-SW2-\u4e00\u4ea7\u7ebf\u6c47\u805a",
+            "port": 10
+        },
+        {
+            "mac": "02:00:00:01:00:01",
+            "name": "T-LINE1-A-\u4e00\u4ea7\u7ebf\u5de5\u4f4dA",
+            "switch": 4,
+            "switch_name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165",
+            "port": 10
+        },
+        {
+            "mac": "02:00:00:01:00:02",
+            "name": "T-LINE1-B-\u4e00\u4ea7\u7ebf\u5de5\u4f4dB",
+            "switch": 4,
+            "switch_name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165",
+            "port": 11
+        },
+        {
+            "mac": "02:00:00:02:00:01",
+            "name": "T-LINE2-A-\u4e8c\u4ea7\u7ebf\u5de5\u4f4dA",
+            "switch": 5,
+            "switch_name": "LINE2-ACC-SW5-\u4e8c\u4ea7\u7ebf\u63a5\u5165",
+            "port": 10
+        },
+        {
+            "mac": "02:00:00:02:00:02",
+            "name": "T-WH-A-\u4ed3\u50a8\u7ec8\u7aef",
+            "switch": 7,
+            "switch_name": "WH-ACC-SW7-\u4ed3\u50a8\u63a5\u5165",
+            "port": 10
+        }
+    ],
+    "tree": {
+        "root": 1,
+        "rule": "min(total_cost_to_root); tie -> (upstream_switch_id asc, local_port asc)",
+        "edge_count": 6,
+        "edges": [
+            {
+                "link_id": "L-AGG-B6",
+                "cost": 1,
+                "a": {
+                    "switch": 2,
+                    "port": 3
+                },
+                "b": {
+                    "switch": 6,
+                    "port": 1
+                }
+            },
+            {
+                "link_id": "L-B6-SW5",
+                "cost": 1,
+                "a": {
+                    "switch": 6,
+                    "port": 2
+                },
+                "b": {
+                    "switch": 5,
+                    "port": 1
+                }
+            },
+            {
+                "link_id": "L-OLD-LINE",
+                "cost": 1,
+                "a": {
+                    "switch": 2,
+                    "port": 2
+                },
+                "b": {
+                    "switch": 4,
+                    "port": 1
+                }
+            },
+            {
+                "link_id": "L-ROOT-A",
+                "cost": 2,
+                "a": {
+                    "switch": 1,
+                    "port": 1
+                },
+                "b": {
+                    "switch": 2,
+                    "port": 1
+                }
+            },
+            {
+                "link_id": "L-ROOT-B",
+                "cost": 2,
+                "a": {
+                    "switch": 1,
+                    "port": 2
+                },
+                "b": {
+                    "switch": 3,
+                    "port": 1
+                }
+            },
+            {
+                "link_id": "L-WH-UPLINK",
+                "cost": 1,
+                "a": {
+                    "switch": 5,
+                    "port": 3
+                },
+                "b": {
+                    "switch": 7,
+                    "port": 1
+                }
+            }
+        ],
+        "switches": {
+            "1": {
+                "id": 1,
+                "name": "ROOT-SW1-\u5382\u6838\u5fc3\u6839\u6865",
+                "root_cost": 0,
+                "root_port": null,
+                "root_via": null,
+                "parent_link": null,
+                "tree_ports": [
+                    1,
+                    2
+                ],
+                "blocked_ports": [],
+                "children": [
+                    2,
+                    3
+                ]
+            },
+            "2": {
+                "id": 2,
+                "name": "LINE1-AGG-SW2-\u4e00\u4ea7\u7ebf\u6c47\u805a",
+                "root_cost": 2,
+                "root_port": 1,
+                "root_via": 1,
+                "parent_link": "L-ROOT-A",
+                "tree_ports": [
+                    1,
+                    2,
+                    3
+                ],
+                "blocked_ports": [],
+                "children": [
+                    4,
+                    6
+                ]
+            },
+            "3": {
+                "id": 3,
+                "name": "LINE2-AGG-SW3-\u4e8c\u4ea7\u7ebf\u6c47\u805a",
+                "root_cost": 2,
+                "root_port": 1,
+                "root_via": 1,
+                "parent_link": "L-ROOT-B",
+                "tree_ports": [
+                    1
+                ],
+                "blocked_ports": [
+                    2,
+                    3
+                ],
+                "children": []
+            },
+            "4": {
+                "id": 4,
+                "name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165",
+                "root_cost": 3,
+                "root_port": 1,
+                "root_via": 2,
+                "parent_link": "L-OLD-LINE",
+                "tree_ports": [
+                    1
+                ],
+                "blocked_ports": [
+                    2
+                ],
+                "children": []
+            },
+            "5": {
+                "id": 5,
+                "name": "LINE2-ACC-SW5-\u4e8c\u4ea7\u7ebf\u63a5\u5165",
+                "root_cost": 4,
+                "root_port": 1,
+                "root_via": 6,
+                "parent_link": "L-B6-SW5",
+                "tree_ports": [
+                    1,
+                    3
+                ],
+                "blocked_ports": [
+                    2
+                ],
+                "children": [
+                    7
+                ]
+            },
+            "6": {
+                "id": 6,
+                "name": "BACKUP-AGG-SW6-\u5907\u7528\u6c47\u805a",
+                "root_cost": 3,
+                "root_port": 1,
+                "root_via": 2,
+                "parent_link": "L-AGG-B6",
+                "tree_ports": [
+                    1,
+                    2
+                ],
+                "blocked_ports": [],
+                "children": [
+                    5
+                ]
+            },
+            "7": {
+                "id": 7,
+                "name": "WH-ACC-SW7-\u4ed3\u50a8\u63a5\u5165",
+                "root_cost": 5,
+                "root_port": 1,
+                "root_via": 5,
+                "parent_link": "L-WH-UPLINK",
+                "tree_ports": [
+                    1
+                ],
+                "blocked_ports": [],
+                "children": []
+            }
+        }
+    }
+}
+[HTTP 200]
+
+==================== 2. 查看初始生成树：旧线 L-OLD-LINE 入树（SW4 根端口 p1 经 SW2）；新线 L-NEW-LINE 阻塞 ====================
+
+$ GET /api/topology
+{
+    "name": "\u5382\u533a\u6362\u7ebf\u6f14\u7ec3-\u79cd\u5b50\u62d3\u6251",
+    "root": 1,
+    "loaded": true,
+    "switches": [
+        {
+            "id": 1,
+            "name": "ROOT-SW1-\u5382\u6838\u5fc3\u6839\u6865"
+        },
+        {
+            "id": 2,
+            "name": "LINE1-AGG-SW2-\u4e00\u4ea7\u7ebf\u6c47\u805a"
+        },
+        {
+            "id": 3,
+            "name": "LINE2-AGG-SW3-\u4e8c\u4ea7\u7ebf\u6c47\u805a"
+        },
+        {
+            "id": 4,
+            "name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165"
+        },
+        {
+            "id": 5,
+            "name": "LINE2-ACC-SW5-\u4e8c\u4ea7\u7ebf\u63a5\u5165"
+        },
+        {
+            "id": 6,
+            "name": "BACKUP-AGG-SW6-\u5907\u7528\u6c47\u805a"
+        },
+        {
+            "id": 7,
+            "name": "WH-ACC-SW7-\u4ed3\u50a8\u63a5\u5165"
+        }
+    ],
+    "links": [
+        {
+            "id": "L-AGG-B6",
+            "cost": 1,
+            "up": true,
+            "tree": true,
+            "a": {
+                "switch": 2,
+                "switch_name": "LINE1-AGG-SW2-\u4e00\u4ea7\u7ebf\u6c47\u805a",
+                "port": 3
+            },
+            "b": {
+                "switch": 6,
+                "switch_name": "BACKUP-AGG-SW6-\u5907\u7528\u6c47\u805a",
+                "port": 1
+            }
+        },
+        {
+            "id": "L-B6-SW5",
+            "cost": 1,
+            "up": true,
+            "tree": true,
+            "a": {
+                "switch": 6,
+                "switch_name": "BACKUP-AGG-SW6-\u5907\u7528\u6c47\u805a",
+                "port": 2
+            },
+            "b": {
+                "switch": 5,
+                "switch_name": "LINE2-ACC-SW5-\u4e8c\u4ea7\u7ebf\u63a5\u5165",
+                "port": 1
+            }
+        },
+        {
+            "id": "L-NEW-LINE",
+            "cost": 3,
+            "up": true,
+            "tree": false,
+            "a": {
+                "switch": 3,
+                "switch_name": "LINE2-AGG-SW3-\u4e8c\u4ea7\u7ebf\u6c47\u805a",
+                "port": 2
+            },
+            "b": {
+                "switch": 4,
+                "switch_name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165",
+                "port": 2
+            }
+        },
+        {
+            "id": "L-OLD-LINE",
+            "cost": 1,
+            "up": true,
+            "tree": true,
+            "a": {
+                "switch": 2,
+                "switch_name": "LINE1-AGG-SW2-\u4e00\u4ea7\u7ebf\u6c47\u805a",
+                "port": 2
+            },
+            "b": {
+                "switch": 4,
+                "switch_name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165",
+                "port": 1
+            }
+        },
+        {
+            "id": "L-ROOT-A",
+            "cost": 2,
+            "up": true,
+            "tree": true,
+            "a": {
+                "switch": 1,
+                "switch_name": "ROOT-SW1-\u5382\u6838\u5fc3\u6839\u6865",
+                "port": 1
+            },
+            "b": {
+                "switch": 2,
+                "switch_name": "LINE1-AGG-SW2-\u4e00\u4ea7\u7ebf\u6c47\u805a",
+                "port": 1
+            }
+        },
+        {
+            "id": "L-ROOT-B",
+            "cost": 2,
+            "up": true,
+            "tree": true,
+            "a": {
+                "switch": 1,
+                "switch_name": "ROOT-SW1-\u5382\u6838\u5fc3\u6839\u6865",
+                "port": 2
+            },
+            "b": {
+                "switch": 3,
+                "switch_name": "LINE2-AGG-SW3-\u4e8c\u4ea7\u7ebf\u6c47\u805a",
+                "port": 1
+            }
+        },
+        {
+            "id": "L-SW3-SW5",
+            "cost": 5,
+            "up": true,
+            "tree": false,
+            "a": {
+                "switch": 3,
+                "switch_name": "LINE2-AGG-SW3-\u4e8c\u4ea7\u7ebf\u6c47\u805a",
+                "port": 3
+            },
+            "b": {
+                "switch": 5,
+                "switch_name": "LINE2-ACC-SW5-\u4e8c\u4ea7\u7ebf\u63a5\u5165",
+                "port": 2
+            }
+        },
+        {
+            "id": "L-WH-UPLINK",
+            "cost": 1,
+            "up": true,
+            "tree": true,
+            "a": {
+                "switch": 5,
+                "switch_name": "LINE2-ACC-SW5-\u4e8c\u4ea7\u7ebf\u63a5\u5165",
+                "port": 3
+            },
+            "b": {
+                "switch": 7,
+                "switch_name": "WH-ACC-SW7-\u4ed3\u50a8\u63a5\u5165",
+                "port": 1
+            }
+        }
+    ],
+    "terminals": [
+        {
+            "mac": "02:00:00:00:00:04",
+            "name": "T-DUTY-\u503c\u73ed\u673a",
+            "switch": 2,
+            "switch_name": "LINE1-AGG-SW2-\u4e00\u4ea7\u7ebf\u6c47\u805a",
+            "port": 10
+        },
+        {
+            "mac": "02:00:00:01:00:01",
+            "name": "T-LINE1-A-\u4e00\u4ea7\u7ebf\u5de5\u4f4dA",
+            "switch": 4,
+            "switch_name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165",
+            "port": 10
+        },
+        {
+            "mac": "02:00:00:01:00:02",
+            "name": "T-LINE1-B-\u4e00\u4ea7\u7ebf\u5de5\u4f4dB",
+            "switch": 4,
+            "switch_name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165",
+            "port": 11
+        },
+        {
+            "mac": "02:00:00:02:00:01",
+            "name": "T-LINE2-A-\u4e8c\u4ea7\u7ebf\u5de5\u4f4dA",
+            "switch": 5,
+            "switch_name": "LINE2-ACC-SW5-\u4e8c\u4ea7\u7ebf\u63a5\u5165",
+            "port": 10
+        },
+        {
+            "mac": "02:00:00:02:00:02",
+            "name": "T-WH-A-\u4ed3\u50a8\u7ec8\u7aef",
+            "switch": 7,
+            "switch_name": "WH-ACC-SW7-\u4ed3\u50a8\u63a5\u5165",
+            "port": 10
+        }
+    ],
+    "tree": {
+        "root": 1,
+        "rule": "min(total_cost_to_root); tie -> (upstream_switch_id asc, local_port asc)",
+        "edge_count": 6,
+        "edges": [
+            {
+                "link_id": "L-AGG-B6",
+                "cost": 1,
+                "a": {
+                    "switch": 2,
+                    "port": 3
+                },
+                "b": {
+                    "switch": 6,
+                    "port": 1
+                }
+            },
+            {
+                "link_id": "L-B6-SW5",
+                "cost": 1,
+                "a": {
+                    "switch": 6,
+                    "port": 2
+                },
+                "b": {
+                    "switch": 5,
+                    "port": 1
+                }
+            },
+            {
+                "link_id": "L-OLD-LINE",
+                "cost": 1,
+                "a": {
+                    "switch": 2,
+                    "port": 2
+                },
+                "b": {
+                    "switch": 4,
+                    "port": 1
+                }
+            },
+            {
+                "link_id": "L-ROOT-A",
+                "cost": 2,
+                "a": {
+                    "switch": 1,
+                    "port": 1
+                },
+                "b": {
+                    "switch": 2,
+                    "port": 1
+                }
+            },
+            {
+                "link_id": "L-ROOT-B",
+                "cost": 2,
+                "a": {
+                    "switch": 1,
+                    "port": 2
+                },
+                "b": {
+                    "switch": 3,
+                    "port": 1
+                }
+            },
+            {
+                "link_id": "L-WH-UPLINK",
+                "cost": 1,
+                "a": {
+                    "switch": 5,
+                    "port": 3
+                },
+                "b": {
+                    "switch": 7,
+                    "port": 1
+                }
+            }
+        ],
+        "switches": {
+            "1": {
+                "id": 1,
+                "name": "ROOT-SW1-\u5382\u6838\u5fc3\u6839\u6865",
+                "root_cost": 0,
+                "root_port": null,
+                "root_via": null,
+                "parent_link": null,
+                "tree_ports": [
+                    1,
+                    2
+                ],
+                "blocked_ports": [],
+                "children": [
+                    2,
+                    3
+                ]
+            },
+            "2": {
+                "id": 2,
+                "name": "LINE1-AGG-SW2-\u4e00\u4ea7\u7ebf\u6c47\u805a",
+                "root_cost": 2,
+                "root_port": 1,
+                "root_via": 1,
+                "parent_link": "L-ROOT-A",
+                "tree_ports": [
+                    1,
+                    2,
+                    3
+                ],
+                "blocked_ports": [],
+                "children": [
+                    4,
+                    6
+                ]
+            },
+            "3": {
+                "id": 3,
+                "name": "LINE2-AGG-SW3-\u4e8c\u4ea7\u7ebf\u6c47\u805a",
+                "root_cost": 2,
+                "root_port": 1,
+                "root_via": 1,
+                "parent_link": "L-ROOT-B",
+                "tree_ports": [
+                    1
+                ],
+                "blocked_ports": [
+                    2,
+                    3
+                ],
+                "children": []
+            },
+            "4": {
+                "id": 4,
+                "name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165",
+                "root_cost": 3,
+                "root_port": 1,
+                "root_via": 2,
+                "parent_link": "L-OLD-LINE",
+                "tree_ports": [
+                    1
+                ],
+                "blocked_ports": [
+                    2
+                ],
+                "children": []
+            },
+            "5": {
+                "id": 5,
+                "name": "LINE2-ACC-SW5-\u4e8c\u4ea7\u7ebf\u63a5\u5165",
+                "root_cost": 4,
+                "root_port": 1,
+                "root_via": 6,
+                "parent_link": "L-B6-SW5",
+                "tree_ports": [
+                    1,
+                    3
+                ],
+                "blocked_ports": [
+                    2
+                ],
+                "children": [
+                    7
+                ]
+            },
+            "6": {
+                "id": 6,
+                "name": "BACKUP-AGG-SW6-\u5907\u7528\u6c47\u805a",
+                "root_cost": 3,
+                "root_port": 1,
+                "root_via": 2,
+                "parent_link": "L-AGG-B6",
+                "tree_ports": [
+                    1,
+                    2
+                ],
+                "blocked_ports": [],
+                "children": [
+                    5
+                ]
+            },
+            "7": {
+                "id": 7,
+                "name": "WH-ACC-SW7-\u4ed3\u50a8\u63a5\u5165",
+                "root_cost": 5,
+                "root_port": 1,
+                "root_via": 5,
+                "parent_link": "L-WH-UPLINK",
+                "tree_ports": [
+                    1
+                ],
+                "blocked_ports": [],
+                "children": []
+            }
+        }
+    }
+}
+[HTTP 200]
+
+==================== 3. 第一帧（冷启动）T-LINE1-A -> T-LINE2-A：目的未知，沿旧树泛洪，仍须送达 SW5:p10 ====================
+
+$ POST /api/frames
+{
+    "frame_id": "F0001-ae5a2e53",
+    "frame_seq": 1,
+    "note": "baseline-cold-flood",
+    "src_mac": "02:00:00:01:00:01",
+    "dst_mac": "02:00:00:02:00:01",
+    "src_terminal": {
+        "mac": "02:00:00:01:00:01",
+        "name": "T-LINE1-A-\u4e00\u4ea7\u7ebf\u5de5\u4f4dA",
+        "switch": 4,
+        "switch_name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165",
+        "port": 10
+    },
+    "dst_terminal": {
+        "mac": "02:00:00:02:00:01",
+        "name": "T-LINE2-A-\u4e8c\u4ea7\u7ebf\u5de5\u4f4dA",
+        "switch": 5,
+        "switch_name": "LINE2-ACC-SW5-\u4e8c\u4ea7\u7ebf\u63a5\u5165",
+        "port": 10
+    },
+    "delivered": true,
+    "receive_port": {
+        "switch": 5,
+        "switch_name": "LINE2-ACC-SW5-\u4e8c\u4ea7\u7ebf\u63a5\u5165",
+        "port": 10,
+        "terminal_mac": "02:00:00:02:00:01",
+        "terminal_name": "T-LINE2-A-\u4e8c\u4ea7\u7ebf\u5de5\u4f4dA"
+    },
+    "delivery_path": {
+        "switch_path": [
+            4,
+            2,
+            6,
+            5
+        ],
+        "hops": [
+            {
+                "switch": 4,
+                "switch_name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165",
+                "ingress_port": 10,
+                "egress_port": 1,
+                "egress_kind": "switch_link",
+                "link_id": "L-OLD-LINE",
+                "next_switch": 2
+            },
+            {
+                "switch": 2,
+                "switch_name": "LINE1-AGG-SW2-\u4e00\u4ea7\u7ebf\u6c47\u805a",
+                "ingress_port": 2,
+                "egress_port": 3,
+                "egress_kind": "switch_link",
+                "link_id": "L-AGG-B6",
+                "next_switch": 6
+            },
+            {
+                "switch": 6,
+                "switch_name": "BACKUP-AGG-SW6-\u5907\u7528\u6c47\u805a",
+                "ingress_port": 1,
+                "egress_port": 2,
+                "egress_kind": "switch_link",
+                "link_id": "L-B6-SW5",
+                "next_switch": 5
+            },
+            {
+                "switch": 5,
+                "switch_name": "LINE2-ACC-SW5-\u4e8c\u4ea7\u7ebf\u63a5\u5165",
+                "ingress_port": 1,
+                "egress_port": 10,
+                "egress_kind": "terminal",
+                "link_id": null,
+                "next_switch": null,
+                "terminal_mac": "02:00:00:02:00:01"
+            }
+        ]
+    },
+    "hops": [
+        {
+            "seq": 1,
+            "depth": 0,
+            "switch": 4,
+            "switch_name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165",
+            "ingress": {
+                "kind": "terminal",
+                "switch": 4,
+                "port": 10,
+                "terminal_mac": "02:00:00:01:00:01",
+                "terminal_name": "T-LINE1-A-\u4e00\u4ea7\u7ebf\u5de5\u4f4dA"
+            },
+            "learning": {
+                "mac": "02:00:00:01:00:01",
+                "port": 10,
+                "action": "learned",
+                "previous_port": null
+            },
+            "destination_lookup": {
+                "mac": "02:00:00:02:00:01",
+                "found": false,
+                "port": null,
+                "next_hop": null
+            },
+            "decision": "flood",
+            "egress": [
+                {
+                    "port": 1,
+                    "method": "flood",
+                    "kind": "switch_link",
+                    "link_id": "L-OLD-LINE",
+                    "peer_switch": 2,
+                    "peer_port": 2
+                },
+                {
+                    "port": 11,
+                    "method": "flood",
+                    "kind": "terminal",
+                    "terminal_mac": "02:00:00:01:00:02",
+                    "terminal_name": "T-LINE1-B-\u4e00\u4ea7\u7ebf\u5de5\u4f4dB"
+                }
+            ]
+        },
+        {
+            "seq": 2,
+            "depth": 1,
+            "switch": 2,
+            "switch_name": "LINE1-AGG-SW2-\u4e00\u4ea7\u7ebf\u6c47\u805a",
+            "ingress": {
+                "kind": "switch_link",
+                "switch": 2,
+                "port": 2,
+                "link_id": "L-OLD-LINE",
+                "peer_switch": 4,
+                "peer_port": 1
+            },
+            "learning": {
+                "mac": "02:00:00:01:00:01",
+                "port": 2,
+                "action": "learned",
+                "previous_port": null
+            },
+            "destination_lookup": {
+                "mac": "02:00:00:02:00:01",
+                "found": false,
+                "port": null,
+                "next_hop": null
+            },
+            "decision": "flood",
+            "egress": [
+                {
+                    "port": 1,
+                    "method": "flood",
+                    "kind": "switch_link",
+                    "link_id": "L-ROOT-A",
+                    "peer_switch": 1,
+                    "peer_port": 1
+                },
+                {
+                    "port": 3,
+                    "method": "flood",
+                    "kind": "switch_link",
+                    "link_id": "L-AGG-B6",
+                    "peer_switch": 6,
+                    "peer_port": 1
+                },
+                {
+                    "port": 10,
+                    "method": "flood",
+                    "kind": "terminal",
+                    "terminal_mac": "02:00:00:00:00:04",
+                    "terminal_name": "T-DUTY-\u503c\u73ed\u673a"
+                }
+            ]
+        },
+        {
+            "seq": 3,
+            "depth": 2,
+            "switch": 1,
+            "switch_name": "ROOT-SW1-\u5382\u6838\u5fc3\u6839\u6865",
+            "ingress": {
+                "kind": "switch_link",
+                "switch": 1,
+                "port": 1,
+                "link_id": "L-ROOT-A",
+                "peer_switch": 2,
+                "peer_port": 1
+            },
+            "learning": {
+                "mac": "02:00:00:01:00:01",
+                "port": 1,
+                "action": "learned",
+                "previous_port": null
+            },
+            "destination_lookup": {
+                "mac": "02:00:00:02:00:01",
+                "found": false,
+                "port": null,
+                "next_hop": null
+            },
+            "decision": "flood",
+            "egress": [
+                {
+                    "port": 2,
+                    "method": "flood",
+                    "kind": "switch_link",
+                    "link_id": "L-ROOT-B",
+                    "peer_switch": 3,
+                    "peer_port": 1
+                }
+            ]
+        },
+        {
+            "seq": 4,
+            "depth": 2,
+            "switch": 6,
+            "switch_name": "BACKUP-AGG-SW6-\u5907\u7528\u6c47\u805a",
+            "ingress": {
+                "kind": "switch_link",
+                "switch": 6,
+                "port": 1,
+                "link_id": "L-AGG-B6",
+                "peer_switch": 2,
+                "peer_port": 3
+            },
+            "learning": {
+                "mac": "02:00:00:01:00:01",
+                "port": 1,
+                "action": "learned",
+                "previous_port": null
+            },
+            "destination_lookup": {
+                "mac": "02:00:00:02:00:01",
+                "found": false,
+                "port": null,
+                "next_hop": null
+            },
+            "decision": "flood",
+            "egress": [
+                {
+                    "port": 2,
+                    "method": "flood",
+                    "kind": "switch_link",
+                    "link_id": "L-B6-SW5",
+                    "peer_switch": 5,
+                    "peer_port": 1
+                }
+            ]
+        },
+        {
+            "seq": 5,
+            "depth": 3,
+            "switch": 3,
+            "switch_name": "LINE2-AGG-SW3-\u4e8c\u4ea7\u7ebf\u6c47\u805a",
+            "ingress": {
+                "kind": "switch_link",
+                "switch": 3,
+                "port": 1,
+                "link_id": "L-ROOT-B",
+                "peer_switch": 1,
+                "peer_port": 2
+            },
+            "learning": {
+                "mac": "02:00:00:01:00:01",
+                "port": 1,
+                "action": "learned",
+                "previous_port": null
+            },
+            "destination_lookup": {
+                "mac": "02:00:00:02:00:01",
+                "found": false,
+                "port": null,
+                "next_hop": null
+            },
+            "decision": "flood",
+            "egress": []
+        },
+        {
+            "seq": 6,
+            "depth": 3,
+            "switch": 5,
+            "switch_name": "LINE2-ACC-SW5-\u4e8c\u4ea7\u7ebf\u63a5\u5165",
+            "ingress": {
+                "kind": "switch_link",
+                "switch": 5,
+                "port": 1,
+                "link_id": "L-B6-SW5",
+                "peer_switch": 6,
+                "peer_port": 2
+            },
+            "learning": {
+                "mac": "02:00:00:01:00:01",
+                "port": 1,
+                "action": "learned",
+                "previous_port": null
+            },
+            "destination_lookup": {
+                "mac": "02:00:00:02:00:01",
+                "found": false,
+                "port": null,
+                "next_hop": null
+            },
+            "decision": "flood",
+            "egress": [
+                {
+                    "port": 3,
+                    "method": "flood",
+                    "kind": "switch_link",
+                    "link_id": "L-WH-UPLINK",
+                    "peer_switch": 7,
+                    "peer_port": 1
+                },
+                {
+                    "port": 10,
+                    "method": "flood",
+                    "kind": "terminal",
+                    "terminal_mac": "02:00:00:02:00:01",
+                    "terminal_name": "T-LINE2-A-\u4e8c\u4ea7\u7ebf\u5de5\u4f4dA"
+                }
+            ]
+        },
+        {
+            "seq": 7,
+            "depth": 4,
+            "switch": 7,
+            "switch_name": "WH-ACC-SW7-\u4ed3\u50a8\u63a5\u5165",
+            "ingress": {
+                "kind": "switch_link",
+                "switch": 7,
+                "port": 1,
+                "link_id": "L-WH-UPLINK",
+                "peer_switch": 5,
+                "peer_port": 3
+            },
+            "learning": {
+                "mac": "02:00:00:01:00:01",
+                "port": 1,
+                "action": "learned",
+                "previous_port": null
+            },
+            "destination_lookup": {
+                "mac": "02:00:00:02:00:01",
+                "found": false,
+                "port": null,
+                "next_hop": null
+            },
+            "decision": "flood",
+            "egress": [
+                {
+                    "port": 10,
+                    "method": "flood",
+                    "kind": "terminal",
+                    "terminal_mac": "02:00:00:02:00:02",
+                    "terminal_name": "T-WH-A-\u4ed3\u50a8\u7ec8\u7aef"
+                }
+            ]
+        }
+    ],
+    "flood_ports": [
+        {
+            "switch": 4,
+            "switch_name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165",
+            "port": 1,
+            "method": "flood",
+            "kind": "switch_link",
+            "link_id": "L-OLD-LINE",
+            "peer_switch": 2,
+            "peer_port": 2,
+            "hop_seq": 1
+        },
+        {
+            "switch": 4,
+            "switch_name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165",
+            "port": 11,
+            "method": "flood",
+            "kind": "terminal",
+            "terminal_mac": "02:00:00:01:00:02",
+            "terminal_name": "T-LINE1-B-\u4e00\u4ea7\u7ebf\u5de5\u4f4dB",
+            "hop_seq": 1
+        },
+        {
+            "switch": 2,
+            "switch_name": "LINE1-AGG-SW2-\u4e00\u4ea7\u7ebf\u6c47\u805a",
+            "port": 1,
+            "method": "flood",
+            "kind": "switch_link",
+            "link_id": "L-ROOT-A",
+            "peer_switch": 1,
+            "peer_port": 1,
+            "hop_seq": 2
+        },
+        {
+            "switch": 2,
+            "switch_name": "LINE1-AGG-SW2-\u4e00\u4ea7\u7ebf\u6c47\u805a",
+            "port": 3,
+            "method": "flood",
+            "kind": "switch_link",
+            "link_id": "L-AGG-B6",
+            "peer_switch": 6,
+            "peer_port": 1,
+            "hop_seq": 2
+        },
+        {
+            "switch": 2,
+            "switch_name": "LINE1-AGG-SW2-\u4e00\u4ea7\u7ebf\u6c47\u805a",
+            "port": 10,
+            "method": "flood",
+            "kind": "terminal",
+            "terminal_mac": "02:00:00:00:00:04",
+            "terminal_name": "T-DUTY-\u503c\u73ed\u673a",
+            "hop_seq": 2
+        },
+        {
+            "switch": 1,
+            "switch_name": "ROOT-SW1-\u5382\u6838\u5fc3\u6839\u6865",
+            "port": 2,
+            "method": "flood",
+            "kind": "switch_link",
+            "link_id": "L-ROOT-B",
+            "peer_switch": 3,
+            "peer_port": 1,
+            "hop_seq": 3
+        },
+        {
+            "switch": 6,
+            "switch_name": "BACKUP-AGG-SW6-\u5907\u7528\u6c47\u805a",
+            "port": 2,
+            "method": "flood",
+            "kind": "switch_link",
+            "link_id": "L-B6-SW5",
+            "peer_switch": 5,
+            "peer_port": 1,
+            "hop_seq": 4
+        },
+        {
+            "switch": 5,
+            "switch_name": "LINE2-ACC-SW5-\u4e8c\u4ea7\u7ebf\u63a5\u5165",
+            "port": 3,
+            "method": "flood",
+            "kind": "switch_link",
+            "link_id": "L-WH-UPLINK",
+            "peer_switch": 7,
+            "peer_port": 1,
+            "hop_seq": 6
+        },
+        {
+            "switch": 5,
+            "switch_name": "LINE2-ACC-SW5-\u4e8c\u4ea7\u7ebf\u63a5\u5165",
+            "port": 10,
+            "method": "flood",
+            "kind": "terminal",
+            "terminal_mac": "02:00:00:02:00:01",
+            "terminal_name": "T-LINE2-A-\u4e8c\u4ea7\u7ebf\u5de5\u4f4dA",
+            "hop_seq": 6
+        },
+        {
+            "switch": 7,
+            "switch_name": "WH-ACC-SW7-\u4ed3\u50a8\u63a5\u5165",
+            "port": 10,
+            "method": "flood",
+            "kind": "terminal",
+            "terminal_mac": "02:00:00:02:00:02",
+            "terminal_name": "T-WH-A-\u4ed3\u50a8\u7ec8\u7aef",
+            "hop_seq": 7
+        }
+    ],
+    "summary": {
+        "hops_processed": 7,
+        "unicast_hops": [],
+        "flood_hops": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+        ],
+        "flood_port_count": 10,
+        "learn_events": [
+            {
+                "switch": 4,
+                "mac": "02:00:00:01:00:01",
+                "port": 10,
+                "action": "learned",
+                "previous_port": null
+            },
+            {
+                "switch": 2,
+                "mac": "02:00:00:01:00:01",
+                "port": 2,
+                "action": "learned",
+                "previous_port": null
+            },
+            {
+                "switch": 1,
+                "mac": "02:00:00:01:00:01",
+                "port": 1,
+                "action": "learned",
+                "previous_port": null
+            },
+            {
+                "switch": 6,
+                "mac": "02:00:00:01:00:01",
+                "port": 1,
+                "action": "learned",
+                "previous_port": null
+            },
+            {
+                "switch": 3,
+                "mac": "02:00:00:01:00:01",
+                "port": 1,
+                "action": "learned",
+                "previous_port": null
+            },
+            {
+                "switch": 5,
+                "mac": "02:00:00:01:00:01",
+                "port": 1,
+                "action": "learned",
+                "previous_port": null
+            },
+            {
+                "switch": 7,
+                "mac": "02:00:00:01:00:01",
+                "port": 1,
+                "action": "learned",
+                "previous_port": null
+            }
+        ]
+    },
+    "mac_tables": {
+        "frame_seq": 1,
+        "tables": {
+            "1": [
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 1,
+                    "kind": "switch_link",
+                    "peer_switch": 2,
+                    "link_id": "L-ROOT-A",
+                    "terminal_mac": null,
+                    "learned_frame": 1,
+                    "hit_count": 0
+                }
+            ],
+            "2": [
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 2,
+                    "kind": "switch_link",
+                    "peer_switch": 4,
+                    "link_id": "L-OLD-LINE",
+                    "terminal_mac": null,
+                    "learned_frame": 1,
+                    "hit_count": 0
+                }
+            ],
+            "3": [
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 1,
+                    "kind": "switch_link",
+                    "peer_switch": 1,
+                    "link_id": "L-ROOT-B",
+                    "terminal_mac": null,
+                    "learned_frame": 1,
+                    "hit_count": 0
+                }
+            ],
+            "4": [
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 10,
+                    "kind": "terminal",
+                    "peer_switch": null,
+                    "link_id": null,
+                    "terminal_mac": "02:00:00:01:00:01",
+                    "learned_frame": 1,
+                    "hit_count": 0
+                }
+            ],
+            "5": [
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 1,
+                    "kind": "switch_link",
+                    "peer_switch": 6,
+                    "link_id": "L-B6-SW5",
+                    "terminal_mac": null,
+                    "learned_frame": 1,
+                    "hit_count": 0
+                }
+            ],
+            "6": [
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 1,
+                    "kind": "switch_link",
+                    "peer_switch": 2,
+                    "link_id": "L-AGG-B6",
+                    "terminal_mac": null,
+                    "learned_frame": 1,
+                    "hit_count": 0
+                }
+            ],
+            "7": [
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 1,
+                    "kind": "switch_link",
+                    "peer_switch": 5,
+                    "link_id": "L-WH-UPLINK",
+                    "terminal_mac": null,
+                    "learned_frame": 1,
+                    "hit_count": 0
+                }
+            ]
+        }
+    },
+    "tree_epoch": {
+        "root": 1,
+        "tree_link_ids": [
+            "L-AGG-B6",
+            "L-B6-SW5",
+            "L-OLD-LINE",
+            "L-ROOT-A",
+            "L-ROOT-B",
+            "L-WH-UPLINK"
+        ],
+        "links_down": []
+    }
+}
+[HTTP 200]
+
+==================== 4. 反向试帧 T-LINE2-A -> T-LINE1-A：逐跳学到 B，沿旧树单播命中 SW4:p10 ====================
+
+$ POST /api/frames
+{
+    "frame_id": "F0002-a03eb539",
+    "frame_seq": 2,
+    "note": "baseline-reverse-learn",
+    "src_mac": "02:00:00:02:00:01",
+    "dst_mac": "02:00:00:01:00:01",
+    "src_terminal": {
+        "mac": "02:00:00:02:00:01",
+        "name": "T-LINE2-A-\u4e8c\u4ea7\u7ebf\u5de5\u4f4dA",
+        "switch": 5,
+        "switch_name": "LINE2-ACC-SW5-\u4e8c\u4ea7\u7ebf\u63a5\u5165",
+        "port": 10
+    },
+    "dst_terminal": {
+        "mac": "02:00:00:01:00:01",
+        "name": "T-LINE1-A-\u4e00\u4ea7\u7ebf\u5de5\u4f4dA",
+        "switch": 4,
+        "switch_name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165",
+        "port": 10
+    },
+    "delivered": true,
+    "receive_port": {
+        "switch": 4,
+        "switch_name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165",
+        "port": 10,
+        "terminal_mac": "02:00:00:01:00:01",
+        "terminal_name": "T-LINE1-A-\u4e00\u4ea7\u7ebf\u5de5\u4f4dA"
+    },
+    "delivery_path": {
+        "switch_path": [
+            5,
+            6,
+            2,
+            4
+        ],
+        "hops": [
+            {
+                "switch": 5,
+                "switch_name": "LINE2-ACC-SW5-\u4e8c\u4ea7\u7ebf\u63a5\u5165",
+                "ingress_port": 10,
+                "egress_port": 1,
+                "egress_kind": "switch_link",
+                "link_id": "L-B6-SW5",
+                "next_switch": 6
+            },
+            {
+                "switch": 6,
+                "switch_name": "BACKUP-AGG-SW6-\u5907\u7528\u6c47\u805a",
+                "ingress_port": 2,
+                "egress_port": 1,
+                "egress_kind": "switch_link",
+                "link_id": "L-AGG-B6",
+                "next_switch": 2
+            },
+            {
+                "switch": 2,
+                "switch_name": "LINE1-AGG-SW2-\u4e00\u4ea7\u7ebf\u6c47\u805a",
+                "ingress_port": 3,
+                "egress_port": 2,
+                "egress_kind": "switch_link",
+                "link_id": "L-OLD-LINE",
+                "next_switch": 4
+            },
+            {
+                "switch": 4,
+                "switch_name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165",
+                "ingress_port": 1,
+                "egress_port": 10,
+                "egress_kind": "terminal",
+                "link_id": null,
+                "next_switch": null,
+                "terminal_mac": "02:00:00:01:00:01"
+            }
+        ]
+    },
+    "hops": [
+        {
+            "seq": 1,
+            "depth": 0,
+            "switch": 5,
+            "switch_name": "LINE2-ACC-SW5-\u4e8c\u4ea7\u7ebf\u63a5\u5165",
+            "ingress": {
+                "kind": "terminal",
+                "switch": 5,
+                "port": 10,
+                "terminal_mac": "02:00:00:02:00:01",
+                "terminal_name": "T-LINE2-A-\u4e8c\u4ea7\u7ebf\u5de5\u4f4dA"
+            },
+            "learning": {
+                "mac": "02:00:00:02:00:01",
+                "port": 10,
+                "action": "learned",
+                "previous_port": null
+            },
+            "destination_lookup": {
+                "mac": "02:00:00:01:00:01",
+                "found": true,
+                "port": 1,
+                "next_hop": {
+                    "type": "switch",
+                    "port": 1,
+                    "peer_switch": 6,
+                    "link_id": "L-B6-SW5"
+                }
+            },
+            "decision": "unicast",
+            "egress": [
+                {
+                    "port": 1,
+                    "method": "unicast",
+                    "kind": "switch_link",
+                    "link_id": "L-B6-SW5",
+                    "peer_switch": 6,
+                    "peer_port": 2
+                }
+            ]
+        },
+        {
+            "seq": 2,
+            "depth": 1,
+            "switch": 6,
+            "switch_name": "BACKUP-AGG-SW6-\u5907\u7528\u6c47\u805a",
+            "ingress": {
+                "kind": "switch_link",
+                "switch": 6,
+                "port": 2,
+                "link_id": "L-B6-SW5",
+                "peer_switch": 5,
+                "peer_port": 1
+            },
+            "learning": {
+                "mac": "02:00:00:02:00:01",
+                "port": 2,
+                "action": "learned",
+                "previous_port": null
+            },
+            "destination_lookup": {
+                "mac": "02:00:00:01:00:01",
+                "found": true,
+                "port": 1,
+                "next_hop": {
+                    "type": "switch",
+                    "port": 1,
+                    "peer_switch": 2,
+                    "link_id": "L-AGG-B6"
+                }
+            },
+            "decision": "unicast",
+            "egress": [
+                {
+                    "port": 1,
+                    "method": "unicast",
+                    "kind": "switch_link",
+                    "link_id": "L-AGG-B6",
+                    "peer_switch": 2,
+                    "peer_port": 3
+                }
+            ]
+        },
+        {
+            "seq": 3,
+            "depth": 2,
+            "switch": 2,
+            "switch_name": "LINE1-AGG-SW2-\u4e00\u4ea7\u7ebf\u6c47\u805a",
+            "ingress": {
+                "kind": "switch_link",
+                "switch": 2,
+                "port": 3,
+                "link_id": "L-AGG-B6",
+                "peer_switch": 6,
+                "peer_port": 1
+            },
+            "learning": {
+                "mac": "02:00:00:02:00:01",
+                "port": 3,
+                "action": "learned",
+                "previous_port": null
+            },
+            "destination_lookup": {
+                "mac": "02:00:00:01:00:01",
+                "found": true,
+                "port": 2,
+                "next_hop": {
+                    "type": "switch",
+                    "port": 2,
+                    "peer_switch": 4,
+                    "link_id": "L-OLD-LINE"
+                }
+            },
+            "decision": "unicast",
+            "egress": [
+                {
+                    "port": 2,
+                    "method": "unicast",
+                    "kind": "switch_link",
+                    "link_id": "L-OLD-LINE",
+                    "peer_switch": 4,
+                    "peer_port": 1
+                }
+            ]
+        },
+        {
+            "seq": 4,
+            "depth": 3,
+            "switch": 4,
+            "switch_name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165",
+            "ingress": {
+                "kind": "switch_link",
+                "switch": 4,
+                "port": 1,
+                "link_id": "L-OLD-LINE",
+                "peer_switch": 2,
+                "peer_port": 2
+            },
+            "learning": {
+                "mac": "02:00:00:02:00:01",
+                "port": 1,
+                "action": "learned",
+                "previous_port": null
+            },
+            "destination_lookup": {
+                "mac": "02:00:00:01:00:01",
+                "found": true,
+                "port": 10,
+                "next_hop": {
+                    "type": "terminal",
+                    "port": 10,
+                    "mac": "02:00:00:01:00:01"
+                }
+            },
+            "decision": "unicast",
+            "egress": [
+                {
+                    "port": 10,
+                    "method": "unicast",
+                    "kind": "terminal",
+                    "terminal_mac": "02:00:00:01:00:01",
+                    "terminal_name": "T-LINE1-A-\u4e00\u4ea7\u7ebf\u5de5\u4f4dA"
+                }
+            ]
+        }
+    ],
+    "flood_ports": [],
+    "summary": {
+        "hops_processed": 4,
+        "unicast_hops": [
+            1,
+            2,
+            3,
+            4
+        ],
+        "flood_hops": [],
+        "flood_port_count": 0,
+        "learn_events": [
+            {
+                "switch": 5,
+                "mac": "02:00:00:02:00:01",
+                "port": 10,
+                "action": "learned",
+                "previous_port": null
+            },
+            {
+                "switch": 6,
+                "mac": "02:00:00:02:00:01",
+                "port": 2,
+                "action": "learned",
+                "previous_port": null
+            },
+            {
+                "switch": 2,
+                "mac": "02:00:00:02:00:01",
+                "port": 3,
+                "action": "learned",
+                "previous_port": null
+            },
+            {
+                "switch": 4,
+                "mac": "02:00:00:02:00:01",
+                "port": 1,
+                "action": "learned",
+                "previous_port": null
+            }
+        ]
+    },
+    "mac_tables": {
+        "frame_seq": 2,
+        "tables": {
+            "1": [
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 1,
+                    "kind": "switch_link",
+                    "peer_switch": 2,
+                    "link_id": "L-ROOT-A",
+                    "terminal_mac": null,
+                    "learned_frame": 1,
+                    "hit_count": 0
+                }
+            ],
+            "2": [
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 2,
+                    "kind": "switch_link",
+                    "peer_switch": 4,
+                    "link_id": "L-OLD-LINE",
+                    "terminal_mac": null,
+                    "learned_frame": 1,
+                    "hit_count": 1
+                },
+                {
+                    "mac": "02:00:00:02:00:01",
+                    "port": 3,
+                    "kind": "switch_link",
+                    "peer_switch": 6,
+                    "link_id": "L-AGG-B6",
+                    "terminal_mac": null,
+                    "learned_frame": 2,
+                    "hit_count": 0
+                }
+            ],
+            "3": [
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 1,
+                    "kind": "switch_link",
+                    "peer_switch": 1,
+                    "link_id": "L-ROOT-B",
+                    "terminal_mac": null,
+                    "learned_frame": 1,
+                    "hit_count": 0
+                }
+            ],
+            "4": [
+                {
+                    "mac": "02:00:00:02:00:01",
+                    "port": 1,
+                    "kind": "switch_link",
+                    "peer_switch": 2,
+                    "link_id": "L-OLD-LINE",
+                    "terminal_mac": null,
+                    "learned_frame": 2,
+                    "hit_count": 0
+                },
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 10,
+                    "kind": "terminal",
+                    "peer_switch": null,
+                    "link_id": null,
+                    "terminal_mac": "02:00:00:01:00:01",
+                    "learned_frame": 1,
+                    "hit_count": 1
+                }
+            ],
+            "5": [
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 1,
+                    "kind": "switch_link",
+                    "peer_switch": 6,
+                    "link_id": "L-B6-SW5",
+                    "terminal_mac": null,
+                    "learned_frame": 1,
+                    "hit_count": 1
+                },
+                {
+                    "mac": "02:00:00:02:00:01",
+                    "port": 10,
+                    "kind": "terminal",
+                    "peer_switch": null,
+                    "link_id": null,
+                    "terminal_mac": "02:00:00:02:00:01",
+                    "learned_frame": 2,
+                    "hit_count": 0
+                }
+            ],
+            "6": [
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 1,
+                    "kind": "switch_link",
+                    "peer_switch": 2,
+                    "link_id": "L-AGG-B6",
+                    "terminal_mac": null,
+                    "learned_frame": 1,
+                    "hit_count": 1
+                },
+                {
+                    "mac": "02:00:00:02:00:01",
+                    "port": 2,
+                    "kind": "switch_link",
+                    "peer_switch": 5,
+                    "link_id": "L-B6-SW5",
+                    "terminal_mac": null,
+                    "learned_frame": 2,
+                    "hit_count": 0
+                }
+            ],
+            "7": [
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 1,
+                    "kind": "switch_link",
+                    "peer_switch": 5,
+                    "link_id": "L-WH-UPLINK",
+                    "terminal_mac": null,
+                    "learned_frame": 1,
+                    "hit_count": 0
+                }
+            ]
+        }
+    },
+    "tree_epoch": {
+        "root": 1,
+        "tree_link_ids": [
+            "L-AGG-B6",
+            "L-B6-SW5",
+            "L-OLD-LINE",
+            "L-ROOT-A",
+            "L-ROOT-B",
+            "L-WH-UPLINK"
+        ],
+        "links_down": []
+    }
+}
+[HTTP 200]
+
+==================== 5. 再次正向 T-LINE1-A -> T-LINE2-A：双向条目齐备，全程单播命中 ====================
+
+$ POST /api/frames
+{
+    "frame_id": "F0003-7cd170a2",
+    "frame_seq": 3,
+    "note": "baseline-warm-unicast",
+    "src_mac": "02:00:00:01:00:01",
+    "dst_mac": "02:00:00:02:00:01",
+    "src_terminal": {
+        "mac": "02:00:00:01:00:01",
+        "name": "T-LINE1-A-\u4e00\u4ea7\u7ebf\u5de5\u4f4dA",
+        "switch": 4,
+        "switch_name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165",
+        "port": 10
+    },
+    "dst_terminal": {
+        "mac": "02:00:00:02:00:01",
+        "name": "T-LINE2-A-\u4e8c\u4ea7\u7ebf\u5de5\u4f4dA",
+        "switch": 5,
+        "switch_name": "LINE2-ACC-SW5-\u4e8c\u4ea7\u7ebf\u63a5\u5165",
+        "port": 10
+    },
+    "delivered": true,
+    "receive_port": {
+        "switch": 5,
+        "switch_name": "LINE2-ACC-SW5-\u4e8c\u4ea7\u7ebf\u63a5\u5165",
+        "port": 10,
+        "terminal_mac": "02:00:00:02:00:01",
+        "terminal_name": "T-LINE2-A-\u4e8c\u4ea7\u7ebf\u5de5\u4f4dA"
+    },
+    "delivery_path": {
+        "switch_path": [
+            4,
+            2,
+            6,
+            5
+        ],
+        "hops": [
+            {
+                "switch": 4,
+                "switch_name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165",
+                "ingress_port": 10,
+                "egress_port": 1,
+                "egress_kind": "switch_link",
+                "link_id": "L-OLD-LINE",
+                "next_switch": 2
+            },
+            {
+                "switch": 2,
+                "switch_name": "LINE1-AGG-SW2-\u4e00\u4ea7\u7ebf\u6c47\u805a",
+                "ingress_port": 2,
+                "egress_port": 3,
+                "egress_kind": "switch_link",
+                "link_id": "L-AGG-B6",
+                "next_switch": 6
+            },
+            {
+                "switch": 6,
+                "switch_name": "BACKUP-AGG-SW6-\u5907\u7528\u6c47\u805a",
+                "ingress_port": 1,
+                "egress_port": 2,
+                "egress_kind": "switch_link",
+                "link_id": "L-B6-SW5",
+                "next_switch": 5
+            },
+            {
+                "switch": 5,
+                "switch_name": "LINE2-ACC-SW5-\u4e8c\u4ea7\u7ebf\u63a5\u5165",
+                "ingress_port": 1,
+                "egress_port": 10,
+                "egress_kind": "terminal",
+                "link_id": null,
+                "next_switch": null,
+                "terminal_mac": "02:00:00:02:00:01"
+            }
+        ]
+    },
+    "hops": [
+        {
+            "seq": 1,
+            "depth": 0,
+            "switch": 4,
+            "switch_name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165",
+            "ingress": {
+                "kind": "terminal",
+                "switch": 4,
+                "port": 10,
+                "terminal_mac": "02:00:00:01:00:01",
+                "terminal_name": "T-LINE1-A-\u4e00\u4ea7\u7ebf\u5de5\u4f4dA"
+            },
+            "learning": {
+                "mac": "02:00:00:01:00:01",
+                "port": 10,
+                "action": "refreshed",
+                "previous_port": 10
+            },
+            "destination_lookup": {
+                "mac": "02:00:00:02:00:01",
+                "found": true,
+                "port": 1,
+                "next_hop": {
+                    "type": "switch",
+                    "port": 1,
+                    "peer_switch": 2,
+                    "link_id": "L-OLD-LINE"
+                }
+            },
+            "decision": "unicast",
+            "egress": [
+                {
+                    "port": 1,
+                    "method": "unicast",
+                    "kind": "switch_link",
+                    "link_id": "L-OLD-LINE",
+                    "peer_switch": 2,
+                    "peer_port": 2
+                }
+            ]
+        },
+        {
+            "seq": 2,
+            "depth": 1,
+            "switch": 2,
+            "switch_name": "LINE1-AGG-SW2-\u4e00\u4ea7\u7ebf\u6c47\u805a",
+            "ingress": {
+                "kind": "switch_link",
+                "switch": 2,
+                "port": 2,
+                "link_id": "L-OLD-LINE",
+                "peer_switch": 4,
+                "peer_port": 1
+            },
+            "learning": {
+                "mac": "02:00:00:01:00:01",
+                "port": 2,
+                "action": "refreshed",
+                "previous_port": 2
+            },
+            "destination_lookup": {
+                "mac": "02:00:00:02:00:01",
+                "found": true,
+                "port": 3,
+                "next_hop": {
+                    "type": "switch",
+                    "port": 3,
+                    "peer_switch": 6,
+                    "link_id": "L-AGG-B6"
+                }
+            },
+            "decision": "unicast",
+            "egress": [
+                {
+                    "port": 3,
+                    "method": "unicast",
+                    "kind": "switch_link",
+                    "link_id": "L-AGG-B6",
+                    "peer_switch": 6,
+                    "peer_port": 1
+                }
+            ]
+        },
+        {
+            "seq": 3,
+            "depth": 2,
+            "switch": 6,
+            "switch_name": "BACKUP-AGG-SW6-\u5907\u7528\u6c47\u805a",
+            "ingress": {
+                "kind": "switch_link",
+                "switch": 6,
+                "port": 1,
+                "link_id": "L-AGG-B6",
+                "peer_switch": 2,
+                "peer_port": 3
+            },
+            "learning": {
+                "mac": "02:00:00:01:00:01",
+                "port": 1,
+                "action": "refreshed",
+                "previous_port": 1
+            },
+            "destination_lookup": {
+                "mac": "02:00:00:02:00:01",
+                "found": true,
+                "port": 2,
+                "next_hop": {
+                    "type": "switch",
+                    "port": 2,
+                    "peer_switch": 5,
+                    "link_id": "L-B6-SW5"
+                }
+            },
+            "decision": "unicast",
+            "egress": [
+                {
+                    "port": 2,
+                    "method": "unicast",
+                    "kind": "switch_link",
+                    "link_id": "L-B6-SW5",
+                    "peer_switch": 5,
+                    "peer_port": 1
+                }
+            ]
+        },
+        {
+            "seq": 4,
+            "depth": 3,
+            "switch": 5,
+            "switch_name": "LINE2-ACC-SW5-\u4e8c\u4ea7\u7ebf\u63a5\u5165",
+            "ingress": {
+                "kind": "switch_link",
+                "switch": 5,
+                "port": 1,
+                "link_id": "L-B6-SW5",
+                "peer_switch": 6,
+                "peer_port": 2
+            },
+            "learning": {
+                "mac": "02:00:00:01:00:01",
+                "port": 1,
+                "action": "refreshed",
+                "previous_port": 1
+            },
+            "destination_lookup": {
+                "mac": "02:00:00:02:00:01",
+                "found": true,
+                "port": 10,
+                "next_hop": {
+                    "type": "terminal",
+                    "port": 10,
+                    "mac": "02:00:00:02:00:01"
+                }
+            },
+            "decision": "unicast",
+            "egress": [
+                {
+                    "port": 10,
+                    "method": "unicast",
+                    "kind": "terminal",
+                    "terminal_mac": "02:00:00:02:00:01",
+                    "terminal_name": "T-LINE2-A-\u4e8c\u4ea7\u7ebf\u5de5\u4f4dA"
+                }
+            ]
+        }
+    ],
+    "flood_ports": [],
+    "summary": {
+        "hops_processed": 4,
+        "unicast_hops": [
+            1,
+            2,
+            3,
+            4
+        ],
+        "flood_hops": [],
+        "flood_port_count": 0,
+        "learn_events": [
+            {
+                "switch": 4,
+                "mac": "02:00:00:01:00:01",
+                "port": 10,
+                "action": "refreshed",
+                "previous_port": 10
+            },
+            {
+                "switch": 2,
+                "mac": "02:00:00:01:00:01",
+                "port": 2,
+                "action": "refreshed",
+                "previous_port": 2
+            },
+            {
+                "switch": 6,
+                "mac": "02:00:00:01:00:01",
+                "port": 1,
+                "action": "refreshed",
+                "previous_port": 1
+            },
+            {
+                "switch": 5,
+                "mac": "02:00:00:01:00:01",
+                "port": 1,
+                "action": "refreshed",
+                "previous_port": 1
+            }
+        ]
+    },
+    "mac_tables": {
+        "frame_seq": 3,
+        "tables": {
+            "1": [
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 1,
+                    "kind": "switch_link",
+                    "peer_switch": 2,
+                    "link_id": "L-ROOT-A",
+                    "terminal_mac": null,
+                    "learned_frame": 1,
+                    "hit_count": 0
+                }
+            ],
+            "2": [
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 2,
+                    "kind": "switch_link",
+                    "peer_switch": 4,
+                    "link_id": "L-OLD-LINE",
+                    "terminal_mac": null,
+                    "learned_frame": 3,
+                    "hit_count": 1
+                },
+                {
+                    "mac": "02:00:00:02:00:01",
+                    "port": 3,
+                    "kind": "switch_link",
+                    "peer_switch": 6,
+                    "link_id": "L-AGG-B6",
+                    "terminal_mac": null,
+                    "learned_frame": 2,
+                    "hit_count": 1
+                }
+            ],
+            "3": [
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 1,
+                    "kind": "switch_link",
+                    "peer_switch": 1,
+                    "link_id": "L-ROOT-B",
+                    "terminal_mac": null,
+                    "learned_frame": 1,
+                    "hit_count": 0
+                }
+            ],
+            "4": [
+                {
+                    "mac": "02:00:00:02:00:01",
+                    "port": 1,
+                    "kind": "switch_link",
+                    "peer_switch": 2,
+                    "link_id": "L-OLD-LINE",
+                    "terminal_mac": null,
+                    "learned_frame": 2,
+                    "hit_count": 1
+                },
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 10,
+                    "kind": "terminal",
+                    "peer_switch": null,
+                    "link_id": null,
+                    "terminal_mac": "02:00:00:01:00:01",
+                    "learned_frame": 3,
+                    "hit_count": 1
+                }
+            ],
+            "5": [
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 1,
+                    "kind": "switch_link",
+                    "peer_switch": 6,
+                    "link_id": "L-B6-SW5",
+                    "terminal_mac": null,
+                    "learned_frame": 3,
+                    "hit_count": 1
+                },
+                {
+                    "mac": "02:00:00:02:00:01",
+                    "port": 10,
+                    "kind": "terminal",
+                    "peer_switch": null,
+                    "link_id": null,
+                    "terminal_mac": "02:00:00:02:00:01",
+                    "learned_frame": 2,
+                    "hit_count": 1
+                }
+            ],
+            "6": [
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 1,
+                    "kind": "switch_link",
+                    "peer_switch": 2,
+                    "link_id": "L-AGG-B6",
+                    "terminal_mac": null,
+                    "learned_frame": 3,
+                    "hit_count": 1
+                },
+                {
+                    "mac": "02:00:00:02:00:01",
+                    "port": 2,
+                    "kind": "switch_link",
+                    "peer_switch": 5,
+                    "link_id": "L-B6-SW5",
+                    "terminal_mac": null,
+                    "learned_frame": 2,
+                    "hit_count": 1
+                }
+            ],
+            "7": [
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 1,
+                    "kind": "switch_link",
+                    "peer_switch": 5,
+                    "link_id": "L-WH-UPLINK",
+                    "terminal_mac": null,
+                    "learned_frame": 1,
+                    "hit_count": 0
+                }
+            ]
+        }
+    },
+    "tree_epoch": {
+        "root": 1,
+        "tree_link_ids": [
+            "L-AGG-B6",
+            "L-B6-SW5",
+            "L-OLD-LINE",
+            "L-ROOT-A",
+            "L-ROOT-B",
+            "L-WH-UPLINK"
+        ],
+        "links_down": []
+    }
+}
+[HTTP 200]
+
+==================== 6. 安全退回演示：切断仓储唯一上联 L-WH-UPLINK（SW7 会失联）-> 预期 HTTP 409，状态不变 ====================
+
+$ POST /api/links/L-WH-UPLINK/disconnect
+{
+    "error": {
+        "code": "would_disconnect",
+        "message": "\u65ad\u5f00\u94fe\u8def L-WH-UPLINK \u4f1a\u4f7f\u4ea4\u6362\u673a [7] \u65e0\u6cd5\u5230\u8fbe\u6839\u6865\uff0c\u8be5\u6539\u52a8\u5df2\u9000\u56de\uff0c\u62d3\u6251\u4e0e MAC \u5b66\u4e60\u72b6\u6001\u4fdd\u6301\u4e0d\u53d8\u3002",
+        "details": {
+            "link_id": "L-WH-UPLINK",
+            "affected_switches": [
+                7
+            ]
+        }
+    }
+}
+[HTTP 409]
+
+==================== 7. 核对退回后 L-WH-UPLINK 仍连通且仍在树中（沿用原状态） ====================
+
+$ GET /api/topology
+{
+    "name": "\u5382\u533a\u6362\u7ebf\u6f14\u7ec3-\u79cd\u5b50\u62d3\u6251",
+    "root": 1,
+    "loaded": true,
+    "switches": [
+        {
+            "id": 1,
+            "name": "ROOT-SW1-\u5382\u6838\u5fc3\u6839\u6865"
+        },
+        {
+            "id": 2,
+            "name": "LINE1-AGG-SW2-\u4e00\u4ea7\u7ebf\u6c47\u805a"
+        },
+        {
+            "id": 3,
+            "name": "LINE2-AGG-SW3-\u4e8c\u4ea7\u7ebf\u6c47\u805a"
+        },
+        {
+            "id": 4,
+            "name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165"
+        },
+        {
+            "id": 5,
+            "name": "LINE2-ACC-SW5-\u4e8c\u4ea7\u7ebf\u63a5\u5165"
+        },
+        {
+            "id": 6,
+            "name": "BACKUP-AGG-SW6-\u5907\u7528\u6c47\u805a"
+        },
+        {
+            "id": 7,
+            "name": "WH-ACC-SW7-\u4ed3\u50a8\u63a5\u5165"
+        }
+    ],
+    "links": [
+        {
+            "id": "L-AGG-B6",
+            "cost": 1,
+            "up": true,
+            "tree": true,
+            "a": {
+                "switch": 2,
+                "switch_name": "LINE1-AGG-SW2-\u4e00\u4ea7\u7ebf\u6c47\u805a",
+                "port": 3
+            },
+            "b": {
+                "switch": 6,
+                "switch_name": "BACKUP-AGG-SW6-\u5907\u7528\u6c47\u805a",
+                "port": 1
+            }
+        },
+        {
+            "id": "L-B6-SW5",
+            "cost": 1,
+            "up": true,
+            "tree": true,
+            "a": {
+                "switch": 6,
+                "switch_name": "BACKUP-AGG-SW6-\u5907\u7528\u6c47\u805a",
+                "port": 2
+            },
+            "b": {
+                "switch": 5,
+                "switch_name": "LINE2-ACC-SW5-\u4e8c\u4ea7\u7ebf\u63a5\u5165",
+                "port": 1
+            }
+        },
+        {
+            "id": "L-NEW-LINE",
+            "cost": 3,
+            "up": true,
+            "tree": false,
+            "a": {
+                "switch": 3,
+                "switch_name": "LINE2-AGG-SW3-\u4e8c\u4ea7\u7ebf\u6c47\u805a",
+                "port": 2
+            },
+            "b": {
+                "switch": 4,
+                "switch_name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165",
+                "port": 2
+            }
+        },
+        {
+            "id": "L-OLD-LINE",
+            "cost": 1,
+            "up": true,
+            "tree": true,
+            "a": {
+                "switch": 2,
+                "switch_name": "LINE1-AGG-SW2-\u4e00\u4ea7\u7ebf\u6c47\u805a",
+                "port": 2
+            },
+            "b": {
+                "switch": 4,
+                "switch_name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165",
+                "port": 1
+            }
+        },
+        {
+            "id": "L-ROOT-A",
+            "cost": 2,
+            "up": true,
+            "tree": true,
+            "a": {
+                "switch": 1,
+                "switch_name": "ROOT-SW1-\u5382\u6838\u5fc3\u6839\u6865",
+                "port": 1
+            },
+            "b": {
+                "switch": 2,
+                "switch_name": "LINE1-AGG-SW2-\u4e00\u4ea7\u7ebf\u6c47\u805a",
+                "port": 1
+            }
+        },
+        {
+            "id": "L-ROOT-B",
+            "cost": 2,
+            "up": true,
+            "tree": true,
+            "a": {
+                "switch": 1,
+                "switch_name": "ROOT-SW1-\u5382\u6838\u5fc3\u6839\u6865",
+                "port": 2
+            },
+            "b": {
+                "switch": 3,
+                "switch_name": "LINE2-AGG-SW3-\u4e8c\u4ea7\u7ebf\u6c47\u805a",
+                "port": 1
+            }
+        },
+        {
+            "id": "L-SW3-SW5",
+            "cost": 5,
+            "up": true,
+            "tree": false,
+            "a": {
+                "switch": 3,
+                "switch_name": "LINE2-AGG-SW3-\u4e8c\u4ea7\u7ebf\u6c47\u805a",
+                "port": 3
+            },
+            "b": {
+                "switch": 5,
+                "switch_name": "LINE2-ACC-SW5-\u4e8c\u4ea7\u7ebf\u63a5\u5165",
+                "port": 2
+            }
+        },
+        {
+            "id": "L-WH-UPLINK",
+            "cost": 1,
+            "up": true,
+            "tree": true,
+            "a": {
+                "switch": 5,
+                "switch_name": "LINE2-ACC-SW5-\u4e8c\u4ea7\u7ebf\u63a5\u5165",
+                "port": 3
+            },
+            "b": {
+                "switch": 7,
+                "switch_name": "WH-ACC-SW7-\u4ed3\u50a8\u63a5\u5165",
+                "port": 1
+            }
+        }
+    ],
+    "terminals": [
+        {
+            "mac": "02:00:00:00:00:04",
+            "name": "T-DUTY-\u503c\u73ed\u673a",
+            "switch": 2,
+            "switch_name": "LINE1-AGG-SW2-\u4e00\u4ea7\u7ebf\u6c47\u805a",
+            "port": 10
+        },
+        {
+            "mac": "02:00:00:01:00:01",
+            "name": "T-LINE1-A-\u4e00\u4ea7\u7ebf\u5de5\u4f4dA",
+            "switch": 4,
+            "switch_name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165",
+            "port": 10
+        },
+        {
+            "mac": "02:00:00:01:00:02",
+            "name": "T-LINE1-B-\u4e00\u4ea7\u7ebf\u5de5\u4f4dB",
+            "switch": 4,
+            "switch_name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165",
+            "port": 11
+        },
+        {
+            "mac": "02:00:00:02:00:01",
+            "name": "T-LINE2-A-\u4e8c\u4ea7\u7ebf\u5de5\u4f4dA",
+            "switch": 5,
+            "switch_name": "LINE2-ACC-SW5-\u4e8c\u4ea7\u7ebf\u63a5\u5165",
+            "port": 10
+        },
+        {
+            "mac": "02:00:00:02:00:02",
+            "name": "T-WH-A-\u4ed3\u50a8\u7ec8\u7aef",
+            "switch": 7,
+            "switch_name": "WH-ACC-SW7-\u4ed3\u50a8\u63a5\u5165",
+            "port": 10
+        }
+    ],
+    "tree": {
+        "root": 1,
+        "rule": "min(total_cost_to_root); tie -> (upstream_switch_id asc, local_port asc)",
+        "edge_count": 6,
+        "edges": [
+            {
+                "link_id": "L-AGG-B6",
+                "cost": 1,
+                "a": {
+                    "switch": 2,
+                    "port": 3
+                },
+                "b": {
+                    "switch": 6,
+                    "port": 1
+                }
+            },
+            {
+                "link_id": "L-B6-SW5",
+                "cost": 1,
+                "a": {
+                    "switch": 6,
+                    "port": 2
+                },
+                "b": {
+                    "switch": 5,
+                    "port": 1
+                }
+            },
+            {
+                "link_id": "L-OLD-LINE",
+                "cost": 1,
+                "a": {
+                    "switch": 2,
+                    "port": 2
+                },
+                "b": {
+                    "switch": 4,
+                    "port": 1
+                }
+            },
+            {
+                "link_id": "L-ROOT-A",
+                "cost": 2,
+                "a": {
+                    "switch": 1,
+                    "port": 1
+                },
+                "b": {
+                    "switch": 2,
+                    "port": 1
+                }
+            },
+            {
+                "link_id": "L-ROOT-B",
+                "cost": 2,
+                "a": {
+                    "switch": 1,
+                    "port": 2
+                },
+                "b": {
+                    "switch": 3,
+                    "port": 1
+                }
+            },
+            {
+                "link_id": "L-WH-UPLINK",
+                "cost": 1,
+                "a": {
+                    "switch": 5,
+                    "port": 3
+                },
+                "b": {
+                    "switch": 7,
+                    "port": 1
+                }
+            }
+        ],
+        "switches": {
+            "1": {
+                "id": 1,
+                "name": "ROOT-SW1-\u5382\u6838\u5fc3\u6839\u6865",
+                "root_cost": 0,
+                "root_port": null,
+                "root_via": null,
+                "parent_link": null,
+                "tree_ports": [
+                    1,
+                    2
+                ],
+                "blocked_ports": [],
+                "children": [
+                    2,
+                    3
+                ]
+            },
+            "2": {
+                "id": 2,
+                "name": "LINE1-AGG-SW2-\u4e00\u4ea7\u7ebf\u6c47\u805a",
+                "root_cost": 2,
+                "root_port": 1,
+                "root_via": 1,
+                "parent_link": "L-ROOT-A",
+                "tree_ports": [
+                    1,
+                    2,
+                    3
+                ],
+                "blocked_ports": [],
+                "children": [
+                    4,
+                    6
+                ]
+            },
+            "3": {
+                "id": 3,
+                "name": "LINE2-AGG-SW3-\u4e8c\u4ea7\u7ebf\u6c47\u805a",
+                "root_cost": 2,
+                "root_port": 1,
+                "root_via": 1,
+                "parent_link": "L-ROOT-B",
+                "tree_ports": [
+                    1
+                ],
+                "blocked_ports": [
+                    2,
+                    3
+                ],
+                "children": []
+            },
+            "4": {
+                "id": 4,
+                "name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165",
+                "root_cost": 3,
+                "root_port": 1,
+                "root_via": 2,
+                "parent_link": "L-OLD-LINE",
+                "tree_ports": [
+                    1
+                ],
+                "blocked_ports": [
+                    2
+                ],
+                "children": []
+            },
+            "5": {
+                "id": 5,
+                "name": "LINE2-ACC-SW5-\u4e8c\u4ea7\u7ebf\u63a5\u5165",
+                "root_cost": 4,
+                "root_port": 1,
+                "root_via": 6,
+                "parent_link": "L-B6-SW5",
+                "tree_ports": [
+                    1,
+                    3
+                ],
+                "blocked_ports": [
+                    2
+                ],
+                "children": [
+                    7
+                ]
+            },
+            "6": {
+                "id": 6,
+                "name": "BACKUP-AGG-SW6-\u5907\u7528\u6c47\u805a",
+                "root_cost": 3,
+                "root_port": 1,
+                "root_via": 2,
+                "parent_link": "L-AGG-B6",
+                "tree_ports": [
+                    1,
+                    2
+                ],
+                "blocked_ports": [],
+                "children": [
+                    5
+                ]
+            },
+            "7": {
+                "id": 7,
+                "name": "WH-ACC-SW7-\u4ed3\u50a8\u63a5\u5165",
+                "root_cost": 5,
+                "root_port": 1,
+                "root_via": 5,
+                "parent_link": "L-WH-UPLINK",
+                "tree_ports": [
+                    1
+                ],
+                "blocked_ports": [],
+                "children": []
+            }
+        }
+    }
+}
+[HTTP 200]
+
+==================== 8. 正式切线：断开旧线 L-OLD-LINE（图仍连通，允许；树重算并调和 MAC 表） ====================
+
+$ POST /api/links/L-OLD-LINE/disconnect
+{
+    "action": "disconnect",
+    "link_id": "L-OLD-LINE",
+    "changed": true,
+    "link": {
+        "id": "L-OLD-LINE",
+        "cost": 1,
+        "up": false,
+        "tree": false,
+        "a": {
+            "switch": 2,
+            "switch_name": "LINE1-AGG-SW2-\u4e00\u4ea7\u7ebf\u6c47\u805a",
+            "port": 2
+        },
+        "b": {
+            "switch": 4,
+            "switch_name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165",
+            "port": 1
+        }
+    },
+    "tree": {
+        "root": 1,
+        "rule": "min(total_cost_to_root); tie -> (upstream_switch_id asc, local_port asc)",
+        "edge_count": 6,
+        "edges": [
+            {
+                "link_id": "L-AGG-B6",
+                "cost": 1,
+                "a": {
+                    "switch": 2,
+                    "port": 3
+                },
+                "b": {
+                    "switch": 6,
+                    "port": 1
+                }
+            },
+            {
+                "link_id": "L-B6-SW5",
+                "cost": 1,
+                "a": {
+                    "switch": 6,
+                    "port": 2
+                },
+                "b": {
+                    "switch": 5,
+                    "port": 1
+                }
+            },
+            {
+                "link_id": "L-NEW-LINE",
+                "cost": 3,
+                "a": {
+                    "switch": 3,
+                    "port": 2
+                },
+                "b": {
+                    "switch": 4,
+                    "port": 2
+                }
+            },
+            {
+                "link_id": "L-ROOT-A",
+                "cost": 2,
+                "a": {
+                    "switch": 1,
+                    "port": 1
+                },
+                "b": {
+                    "switch": 2,
+                    "port": 1
+                }
+            },
+            {
+                "link_id": "L-ROOT-B",
+                "cost": 2,
+                "a": {
+                    "switch": 1,
+                    "port": 2
+                },
+                "b": {
+                    "switch": 3,
+                    "port": 1
+                }
+            },
+            {
+                "link_id": "L-WH-UPLINK",
+                "cost": 1,
+                "a": {
+                    "switch": 5,
+                    "port": 3
+                },
+                "b": {
+                    "switch": 7,
+                    "port": 1
+                }
+            }
+        ],
+        "switches": {
+            "1": {
+                "id": 1,
+                "name": "ROOT-SW1-\u5382\u6838\u5fc3\u6839\u6865",
+                "root_cost": 0,
+                "root_port": null,
+                "root_via": null,
+                "parent_link": null,
+                "tree_ports": [
+                    1,
+                    2
+                ],
+                "blocked_ports": [],
+                "children": [
+                    2,
+                    3
+                ]
+            },
+            "2": {
+                "id": 2,
+                "name": "LINE1-AGG-SW2-\u4e00\u4ea7\u7ebf\u6c47\u805a",
+                "root_cost": 2,
+                "root_port": 1,
+                "root_via": 1,
+                "parent_link": "L-ROOT-A",
+                "tree_ports": [
+                    1,
+                    3
+                ],
+                "blocked_ports": [],
+                "children": [
+                    6
+                ]
+            },
+            "3": {
+                "id": 3,
+                "name": "LINE2-AGG-SW3-\u4e8c\u4ea7\u7ebf\u6c47\u805a",
+                "root_cost": 2,
+                "root_port": 1,
+                "root_via": 1,
+                "parent_link": "L-ROOT-B",
+                "tree_ports": [
+                    1,
+                    2
+                ],
+                "blocked_ports": [
+                    3
+                ],
+                "children": [
+                    4
+                ]
+            },
+            "4": {
+                "id": 4,
+                "name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165",
+                "root_cost": 5,
+                "root_port": 2,
+                "root_via": 3,
+                "parent_link": "L-NEW-LINE",
+                "tree_ports": [
+                    2
+                ],
+                "blocked_ports": [],
+                "children": []
+            },
+            "5": {
+                "id": 5,
+                "name": "LINE2-ACC-SW5-\u4e8c\u4ea7\u7ebf\u63a5\u5165",
+                "root_cost": 4,
+                "root_port": 1,
+                "root_via": 6,
+                "parent_link": "L-B6-SW5",
+                "tree_ports": [
+                    1,
+                    3
+                ],
+                "blocked_ports": [
+                    2
+                ],
+                "children": [
+                    7
+                ]
+            },
+            "6": {
+                "id": 6,
+                "name": "BACKUP-AGG-SW6-\u5907\u7528\u6c47\u805a",
+                "root_cost": 3,
+                "root_port": 1,
+                "root_via": 2,
+                "parent_link": "L-AGG-B6",
+                "tree_ports": [
+                    1,
+                    2
+                ],
+                "blocked_ports": [],
+                "children": [
+                    5
+                ]
+            },
+            "7": {
+                "id": 7,
+                "name": "WH-ACC-SW7-\u4ed3\u50a8\u63a5\u5165",
+                "root_cost": 5,
+                "root_port": 1,
+                "root_via": 5,
+                "parent_link": "L-WH-UPLINK",
+                "tree_ports": [
+                    1
+                ],
+                "blocked_ports": [],
+                "children": []
+            }
+        }
+    },
+    "reconciliation": {
+        "kept": [
+            {
+                "switch": 2,
+                "mac": "02:00:00:02:00:01",
+                "port": 3,
+                "next_hop": {
+                    "type": "switch",
+                    "port": 3,
+                    "peer_switch": 6,
+                    "link_id": "L-AGG-B6"
+                }
+            },
+            {
+                "switch": 4,
+                "mac": "02:00:00:01:00:01",
+                "port": 10,
+                "next_hop": {
+                    "type": "terminal",
+                    "port": 10,
+                    "mac": "02:00:00:01:00:01"
+                }
+            },
+            {
+                "switch": 5,
+                "mac": "02:00:00:01:00:01",
+                "port": 1,
+                "next_hop": {
+                    "type": "switch",
+                    "port": 1,
+                    "peer_switch": 6,
+                    "link_id": "L-B6-SW5"
+                }
+            },
+            {
+                "switch": 5,
+                "mac": "02:00:00:02:00:01",
+                "port": 10,
+                "next_hop": {
+                    "type": "terminal",
+                    "port": 10,
+                    "mac": "02:00:00:02:00:01"
+                }
+            },
+            {
+                "switch": 6,
+                "mac": "02:00:00:01:00:01",
+                "port": 1,
+                "next_hop": {
+                    "type": "switch",
+                    "port": 1,
+                    "peer_switch": 2,
+                    "link_id": "L-AGG-B6"
+                }
+            },
+            {
+                "switch": 6,
+                "mac": "02:00:00:02:00:01",
+                "port": 2,
+                "next_hop": {
+                    "type": "switch",
+                    "port": 2,
+                    "peer_switch": 5,
+                    "link_id": "L-B6-SW5"
+                }
+            },
+            {
+                "switch": 7,
+                "mac": "02:00:00:01:00:01",
+                "port": 1,
+                "next_hop": {
+                    "type": "switch",
+                    "port": 1,
+                    "peer_switch": 5,
+                    "link_id": "L-WH-UPLINK"
+                }
+            }
+        ],
+        "removed": [
+            {
+                "switch": 1,
+                "mac": "02:00:00:01:00:01",
+                "old_port": 1,
+                "old_next_hop": {
+                    "type": "switch",
+                    "port": 1,
+                    "peer_switch": 2,
+                    "link_id": "L-ROOT-A"
+                },
+                "expected_port": 2,
+                "new_next_hop": {
+                    "type": "switch",
+                    "port": 2,
+                    "peer_switch": 3,
+                    "link_id": "L-ROOT-B"
+                },
+                "reason": "next_hop_changed"
+            },
+            {
+                "switch": 2,
+                "mac": "02:00:00:01:00:01",
+                "old_port": 2,
+                "old_next_hop": {
+                    "type": "switch",
+                    "port": 2,
+                    "peer_switch": 4,
+                    "link_id": "L-OLD-LINE"
+                },
+                "expected_port": 1,
+                "new_next_hop": {
+                    "type": "switch",
+                    "port": 1,
+                    "peer_switch": 1,
+                    "link_id": "L-ROOT-A"
+                },
+                "reason": "next_hop_changed"
+            },
+            {
+                "switch": 3,
+                "mac": "02:00:00:01:00:01",
+                "old_port": 1,
+                "old_next_hop": {
+                    "type": "switch",
+                    "port": 1,
+                    "peer_switch": 1,
+                    "link_id": "L-ROOT-B"
+                },
+                "expected_port": 2,
+                "new_next_hop": {
+                    "type": "switch",
+                    "port": 2,
+                    "peer_switch": 4,
+                    "link_id": "L-NEW-LINE"
+                },
+                "reason": "next_hop_changed"
+            },
+            {
+                "switch": 4,
+                "mac": "02:00:00:02:00:01",
+                "old_port": 1,
+                "old_next_hop": {
+                    "type": "switch",
+                    "port": 1,
+                    "peer_switch": 2,
+                    "link_id": "L-OLD-LINE"
+                },
+                "expected_port": 2,
+                "new_next_hop": {
+                    "type": "switch",
+                    "port": 2,
+                    "peer_switch": 3,
+                    "link_id": "L-NEW-LINE"
+                },
+                "reason": "next_hop_changed"
+            }
+        ],
+        "kept_count": 7,
+        "removed_count": 4
+    },
+    "mac_table": {
+        "frame_seq": 3,
+        "tables": {
+            "1": [],
+            "2": [
+                {
+                    "mac": "02:00:00:02:00:01",
+                    "port": 3,
+                    "kind": "switch_link",
+                    "peer_switch": 6,
+                    "link_id": "L-AGG-B6",
+                    "terminal_mac": null,
+                    "learned_frame": 2,
+                    "hit_count": 1
+                }
+            ],
+            "3": [],
+            "4": [
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 10,
+                    "kind": "terminal",
+                    "peer_switch": null,
+                    "link_id": null,
+                    "terminal_mac": "02:00:00:01:00:01",
+                    "learned_frame": 3,
+                    "hit_count": 1
+                }
+            ],
+            "5": [
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 1,
+                    "kind": "switch_link",
+                    "peer_switch": 6,
+                    "link_id": "L-B6-SW5",
+                    "terminal_mac": null,
+                    "learned_frame": 3,
+                    "hit_count": 1
+                },
+                {
+                    "mac": "02:00:00:02:00:01",
+                    "port": 10,
+                    "kind": "terminal",
+                    "peer_switch": null,
+                    "link_id": null,
+                    "terminal_mac": "02:00:00:02:00:01",
+                    "learned_frame": 2,
+                    "hit_count": 1
+                }
+            ],
+            "6": [
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 1,
+                    "kind": "switch_link",
+                    "peer_switch": 2,
+                    "link_id": "L-AGG-B6",
+                    "terminal_mac": null,
+                    "learned_frame": 3,
+                    "hit_count": 1
+                },
+                {
+                    "mac": "02:00:00:02:00:01",
+                    "port": 2,
+                    "kind": "switch_link",
+                    "peer_switch": 5,
+                    "link_id": "L-B6-SW5",
+                    "terminal_mac": null,
+                    "learned_frame": 2,
+                    "hit_count": 1
+                }
+            ],
+            "7": [
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 1,
+                    "kind": "switch_link",
+                    "peer_switch": 5,
+                    "link_id": "L-WH-UPLINK",
+                    "terminal_mac": null,
+                    "learned_frame": 1,
+                    "hit_count": 0
+                }
+            ]
+        }
+    }
+}
+[HTTP 200]
+
+==================== 9. 切线后首帧 A -> B：必须送达 SW5:p10；SW4 上 B 的旧下一跳已变 -> 泛洪从新线 SW4:p2 出去； ====================
+
+====================     SW2/SW6/SW5 上未变的 B 条目继续命中（单播）；A 在 SW3/SW1/SW2 上按新路径重新学习 ====================
+
+$ POST /api/frames
+{
+    "frame_id": "F0004-699341bc",
+    "frame_seq": 4,
+    "note": "cutover-first-frame-must-deliver",
+    "src_mac": "02:00:00:01:00:01",
+    "dst_mac": "02:00:00:02:00:01",
+    "src_terminal": {
+        "mac": "02:00:00:01:00:01",
+        "name": "T-LINE1-A-\u4e00\u4ea7\u7ebf\u5de5\u4f4dA",
+        "switch": 4,
+        "switch_name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165",
+        "port": 10
+    },
+    "dst_terminal": {
+        "mac": "02:00:00:02:00:01",
+        "name": "T-LINE2-A-\u4e8c\u4ea7\u7ebf\u5de5\u4f4dA",
+        "switch": 5,
+        "switch_name": "LINE2-ACC-SW5-\u4e8c\u4ea7\u7ebf\u63a5\u5165",
+        "port": 10
+    },
+    "delivered": true,
+    "receive_port": {
+        "switch": 5,
+        "switch_name": "LINE2-ACC-SW5-\u4e8c\u4ea7\u7ebf\u63a5\u5165",
+        "port": 10,
+        "terminal_mac": "02:00:00:02:00:01",
+        "terminal_name": "T-LINE2-A-\u4e8c\u4ea7\u7ebf\u5de5\u4f4dA"
+    },
+    "delivery_path": {
+        "switch_path": [
+            4,
+            3,
+            1,
+            2,
+            6,
+            5
+        ],
+        "hops": [
+            {
+                "switch": 4,
+                "switch_name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165",
+                "ingress_port": 10,
+                "egress_port": 2,
+                "egress_kind": "switch_link",
+                "link_id": "L-NEW-LINE",
+                "next_switch": 3
+            },
+            {
+                "switch": 3,
+                "switch_name": "LINE2-AGG-SW3-\u4e8c\u4ea7\u7ebf\u6c47\u805a",
+                "ingress_port": 2,
+                "egress_port": 1,
+                "egress_kind": "switch_link",
+                "link_id": "L-ROOT-B",
+                "next_switch": 1
+            },
+            {
+                "switch": 1,
+                "switch_name": "ROOT-SW1-\u5382\u6838\u5fc3\u6839\u6865",
+                "ingress_port": 2,
+                "egress_port": 1,
+                "egress_kind": "switch_link",
+                "link_id": "L-ROOT-A",
+                "next_switch": 2
+            },
+            {
+                "switch": 2,
+                "switch_name": "LINE1-AGG-SW2-\u4e00\u4ea7\u7ebf\u6c47\u805a",
+                "ingress_port": 1,
+                "egress_port": 3,
+                "egress_kind": "switch_link",
+                "link_id": "L-AGG-B6",
+                "next_switch": 6
+            },
+            {
+                "switch": 6,
+                "switch_name": "BACKUP-AGG-SW6-\u5907\u7528\u6c47\u805a",
+                "ingress_port": 1,
+                "egress_port": 2,
+                "egress_kind": "switch_link",
+                "link_id": "L-B6-SW5",
+                "next_switch": 5
+            },
+            {
+                "switch": 5,
+                "switch_name": "LINE2-ACC-SW5-\u4e8c\u4ea7\u7ebf\u63a5\u5165",
+                "ingress_port": 1,
+                "egress_port": 10,
+                "egress_kind": "terminal",
+                "link_id": null,
+                "next_switch": null,
+                "terminal_mac": "02:00:00:02:00:01"
+            }
+        ]
+    },
+    "hops": [
+        {
+            "seq": 1,
+            "depth": 0,
+            "switch": 4,
+            "switch_name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165",
+            "ingress": {
+                "kind": "terminal",
+                "switch": 4,
+                "port": 10,
+                "terminal_mac": "02:00:00:01:00:01",
+                "terminal_name": "T-LINE1-A-\u4e00\u4ea7\u7ebf\u5de5\u4f4dA"
+            },
+            "learning": {
+                "mac": "02:00:00:01:00:01",
+                "port": 10,
+                "action": "refreshed",
+                "previous_port": 10
+            },
+            "destination_lookup": {
+                "mac": "02:00:00:02:00:01",
+                "found": false,
+                "port": null,
+                "next_hop": null
+            },
+            "decision": "flood",
+            "egress": [
+                {
+                    "port": 2,
+                    "method": "flood",
+                    "kind": "switch_link",
+                    "link_id": "L-NEW-LINE",
+                    "peer_switch": 3,
+                    "peer_port": 2
+                },
+                {
+                    "port": 11,
+                    "method": "flood",
+                    "kind": "terminal",
+                    "terminal_mac": "02:00:00:01:00:02",
+                    "terminal_name": "T-LINE1-B-\u4e00\u4ea7\u7ebf\u5de5\u4f4dB"
+                }
+            ]
+        },
+        {
+            "seq": 2,
+            "depth": 1,
+            "switch": 3,
+            "switch_name": "LINE2-AGG-SW3-\u4e8c\u4ea7\u7ebf\u6c47\u805a",
+            "ingress": {
+                "kind": "switch_link",
+                "switch": 3,
+                "port": 2,
+                "link_id": "L-NEW-LINE",
+                "peer_switch": 4,
+                "peer_port": 2
+            },
+            "learning": {
+                "mac": "02:00:00:01:00:01",
+                "port": 2,
+                "action": "learned",
+                "previous_port": null
+            },
+            "destination_lookup": {
+                "mac": "02:00:00:02:00:01",
+                "found": false,
+                "port": null,
+                "next_hop": null
+            },
+            "decision": "flood",
+            "egress": [
+                {
+                    "port": 1,
+                    "method": "flood",
+                    "kind": "switch_link",
+                    "link_id": "L-ROOT-B",
+                    "peer_switch": 1,
+                    "peer_port": 2
+                }
+            ]
+        },
+        {
+            "seq": 3,
+            "depth": 2,
+            "switch": 1,
+            "switch_name": "ROOT-SW1-\u5382\u6838\u5fc3\u6839\u6865",
+            "ingress": {
+                "kind": "switch_link",
+                "switch": 1,
+                "port": 2,
+                "link_id": "L-ROOT-B",
+                "peer_switch": 3,
+                "peer_port": 1
+            },
+            "learning": {
+                "mac": "02:00:00:01:00:01",
+                "port": 2,
+                "action": "learned",
+                "previous_port": null
+            },
+            "destination_lookup": {
+                "mac": "02:00:00:02:00:01",
+                "found": false,
+                "port": null,
+                "next_hop": null
+            },
+            "decision": "flood",
+            "egress": [
+                {
+                    "port": 1,
+                    "method": "flood",
+                    "kind": "switch_link",
+                    "link_id": "L-ROOT-A",
+                    "peer_switch": 2,
+                    "peer_port": 1
+                }
+            ]
+        },
+        {
+            "seq": 4,
+            "depth": 3,
+            "switch": 2,
+            "switch_name": "LINE1-AGG-SW2-\u4e00\u4ea7\u7ebf\u6c47\u805a",
+            "ingress": {
+                "kind": "switch_link",
+                "switch": 2,
+                "port": 1,
+                "link_id": "L-ROOT-A",
+                "peer_switch": 1,
+                "peer_port": 1
+            },
+            "learning": {
+                "mac": "02:00:00:01:00:01",
+                "port": 1,
+                "action": "learned",
+                "previous_port": null
+            },
+            "destination_lookup": {
+                "mac": "02:00:00:02:00:01",
+                "found": true,
+                "port": 3,
+                "next_hop": {
+                    "type": "switch",
+                    "port": 3,
+                    "peer_switch": 6,
+                    "link_id": "L-AGG-B6"
+                }
+            },
+            "decision": "unicast",
+            "egress": [
+                {
+                    "port": 3,
+                    "method": "unicast",
+                    "kind": "switch_link",
+                    "link_id": "L-AGG-B6",
+                    "peer_switch": 6,
+                    "peer_port": 1
+                }
+            ]
+        },
+        {
+            "seq": 5,
+            "depth": 4,
+            "switch": 6,
+            "switch_name": "BACKUP-AGG-SW6-\u5907\u7528\u6c47\u805a",
+            "ingress": {
+                "kind": "switch_link",
+                "switch": 6,
+                "port": 1,
+                "link_id": "L-AGG-B6",
+                "peer_switch": 2,
+                "peer_port": 3
+            },
+            "learning": {
+                "mac": "02:00:00:01:00:01",
+                "port": 1,
+                "action": "refreshed",
+                "previous_port": 1
+            },
+            "destination_lookup": {
+                "mac": "02:00:00:02:00:01",
+                "found": true,
+                "port": 2,
+                "next_hop": {
+                    "type": "switch",
+                    "port": 2,
+                    "peer_switch": 5,
+                    "link_id": "L-B6-SW5"
+                }
+            },
+            "decision": "unicast",
+            "egress": [
+                {
+                    "port": 2,
+                    "method": "unicast",
+                    "kind": "switch_link",
+                    "link_id": "L-B6-SW5",
+                    "peer_switch": 5,
+                    "peer_port": 1
+                }
+            ]
+        },
+        {
+            "seq": 6,
+            "depth": 5,
+            "switch": 5,
+            "switch_name": "LINE2-ACC-SW5-\u4e8c\u4ea7\u7ebf\u63a5\u5165",
+            "ingress": {
+                "kind": "switch_link",
+                "switch": 5,
+                "port": 1,
+                "link_id": "L-B6-SW5",
+                "peer_switch": 6,
+                "peer_port": 2
+            },
+            "learning": {
+                "mac": "02:00:00:01:00:01",
+                "port": 1,
+                "action": "refreshed",
+                "previous_port": 1
+            },
+            "destination_lookup": {
+                "mac": "02:00:00:02:00:01",
+                "found": true,
+                "port": 10,
+                "next_hop": {
+                    "type": "terminal",
+                    "port": 10,
+                    "mac": "02:00:00:02:00:01"
+                }
+            },
+            "decision": "unicast",
+            "egress": [
+                {
+                    "port": 10,
+                    "method": "unicast",
+                    "kind": "terminal",
+                    "terminal_mac": "02:00:00:02:00:01",
+                    "terminal_name": "T-LINE2-A-\u4e8c\u4ea7\u7ebf\u5de5\u4f4dA"
+                }
+            ]
+        }
+    ],
+    "flood_ports": [
+        {
+            "switch": 4,
+            "switch_name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165",
+            "port": 2,
+            "method": "flood",
+            "kind": "switch_link",
+            "link_id": "L-NEW-LINE",
+            "peer_switch": 3,
+            "peer_port": 2,
+            "hop_seq": 1
+        },
+        {
+            "switch": 4,
+            "switch_name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165",
+            "port": 11,
+            "method": "flood",
+            "kind": "terminal",
+            "terminal_mac": "02:00:00:01:00:02",
+            "terminal_name": "T-LINE1-B-\u4e00\u4ea7\u7ebf\u5de5\u4f4dB",
+            "hop_seq": 1
+        },
+        {
+            "switch": 3,
+            "switch_name": "LINE2-AGG-SW3-\u4e8c\u4ea7\u7ebf\u6c47\u805a",
+            "port": 1,
+            "method": "flood",
+            "kind": "switch_link",
+            "link_id": "L-ROOT-B",
+            "peer_switch": 1,
+            "peer_port": 2,
+            "hop_seq": 2
+        },
+        {
+            "switch": 1,
+            "switch_name": "ROOT-SW1-\u5382\u6838\u5fc3\u6839\u6865",
+            "port": 1,
+            "method": "flood",
+            "kind": "switch_link",
+            "link_id": "L-ROOT-A",
+            "peer_switch": 2,
+            "peer_port": 1,
+            "hop_seq": 3
+        }
+    ],
+    "summary": {
+        "hops_processed": 6,
+        "unicast_hops": [
+            4,
+            5,
+            6
+        ],
+        "flood_hops": [
+            1,
+            2,
+            3
+        ],
+        "flood_port_count": 4,
+        "learn_events": [
+            {
+                "switch": 4,
+                "mac": "02:00:00:01:00:01",
+                "port": 10,
+                "action": "refreshed",
+                "previous_port": 10
+            },
+            {
+                "switch": 3,
+                "mac": "02:00:00:01:00:01",
+                "port": 2,
+                "action": "learned",
+                "previous_port": null
+            },
+            {
+                "switch": 1,
+                "mac": "02:00:00:01:00:01",
+                "port": 2,
+                "action": "learned",
+                "previous_port": null
+            },
+            {
+                "switch": 2,
+                "mac": "02:00:00:01:00:01",
+                "port": 1,
+                "action": "learned",
+                "previous_port": null
+            },
+            {
+                "switch": 6,
+                "mac": "02:00:00:01:00:01",
+                "port": 1,
+                "action": "refreshed",
+                "previous_port": 1
+            },
+            {
+                "switch": 5,
+                "mac": "02:00:00:01:00:01",
+                "port": 1,
+                "action": "refreshed",
+                "previous_port": 1
+            }
+        ]
+    },
+    "mac_tables": {
+        "frame_seq": 4,
+        "tables": {
+            "1": [
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 2,
+                    "kind": "switch_link",
+                    "peer_switch": 3,
+                    "link_id": "L-ROOT-B",
+                    "terminal_mac": null,
+                    "learned_frame": 4,
+                    "hit_count": 0
+                }
+            ],
+            "2": [
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 1,
+                    "kind": "switch_link",
+                    "peer_switch": 1,
+                    "link_id": "L-ROOT-A",
+                    "terminal_mac": null,
+                    "learned_frame": 4,
+                    "hit_count": 0
+                },
+                {
+                    "mac": "02:00:00:02:00:01",
+                    "port": 3,
+                    "kind": "switch_link",
+                    "peer_switch": 6,
+                    "link_id": "L-AGG-B6",
+                    "terminal_mac": null,
+                    "learned_frame": 2,
+                    "hit_count": 2
+                }
+            ],
+            "3": [
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 2,
+                    "kind": "switch_link",
+                    "peer_switch": 4,
+                    "link_id": "L-NEW-LINE",
+                    "terminal_mac": null,
+                    "learned_frame": 4,
+                    "hit_count": 0
+                }
+            ],
+            "4": [
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 10,
+                    "kind": "terminal",
+                    "peer_switch": null,
+                    "link_id": null,
+                    "terminal_mac": "02:00:00:01:00:01",
+                    "learned_frame": 4,
+                    "hit_count": 1
+                }
+            ],
+            "5": [
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 1,
+                    "kind": "switch_link",
+                    "peer_switch": 6,
+                    "link_id": "L-B6-SW5",
+                    "terminal_mac": null,
+                    "learned_frame": 4,
+                    "hit_count": 1
+                },
+                {
+                    "mac": "02:00:00:02:00:01",
+                    "port": 10,
+                    "kind": "terminal",
+                    "peer_switch": null,
+                    "link_id": null,
+                    "terminal_mac": "02:00:00:02:00:01",
+                    "learned_frame": 2,
+                    "hit_count": 2
+                }
+            ],
+            "6": [
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 1,
+                    "kind": "switch_link",
+                    "peer_switch": 2,
+                    "link_id": "L-AGG-B6",
+                    "terminal_mac": null,
+                    "learned_frame": 4,
+                    "hit_count": 1
+                },
+                {
+                    "mac": "02:00:00:02:00:01",
+                    "port": 2,
+                    "kind": "switch_link",
+                    "peer_switch": 5,
+                    "link_id": "L-B6-SW5",
+                    "terminal_mac": null,
+                    "learned_frame": 2,
+                    "hit_count": 2
+                }
+            ],
+            "7": [
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 1,
+                    "kind": "switch_link",
+                    "peer_switch": 5,
+                    "link_id": "L-WH-UPLINK",
+                    "terminal_mac": null,
+                    "learned_frame": 1,
+                    "hit_count": 0
+                }
+            ]
+        }
+    },
+    "tree_epoch": {
+        "root": 1,
+        "tree_link_ids": [
+            "L-AGG-B6",
+            "L-B6-SW5",
+            "L-NEW-LINE",
+            "L-ROOT-A",
+            "L-ROOT-B",
+            "L-WH-UPLINK"
+        ],
+        "links_down": [
+            "L-OLD-LINE"
+        ]
+    }
+}
+[HTTP 200]
+
+==================== 10. 切线后第二帧 B -> A：新树路径 SW5-SW6-SW2-SW1-SW3-SW4，全程单播、无泛洪 ====================
+
+$ POST /api/frames
+{
+    "frame_id": "F0005-2326fc5b",
+    "frame_seq": 5,
+    "note": "cutover-second-frame-unicast",
+    "src_mac": "02:00:00:02:00:01",
+    "dst_mac": "02:00:00:01:00:01",
+    "src_terminal": {
+        "mac": "02:00:00:02:00:01",
+        "name": "T-LINE2-A-\u4e8c\u4ea7\u7ebf\u5de5\u4f4dA",
+        "switch": 5,
+        "switch_name": "LINE2-ACC-SW5-\u4e8c\u4ea7\u7ebf\u63a5\u5165",
+        "port": 10
+    },
+    "dst_terminal": {
+        "mac": "02:00:00:01:00:01",
+        "name": "T-LINE1-A-\u4e00\u4ea7\u7ebf\u5de5\u4f4dA",
+        "switch": 4,
+        "switch_name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165",
+        "port": 10
+    },
+    "delivered": true,
+    "receive_port": {
+        "switch": 4,
+        "switch_name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165",
+        "port": 10,
+        "terminal_mac": "02:00:00:01:00:01",
+        "terminal_name": "T-LINE1-A-\u4e00\u4ea7\u7ebf\u5de5\u4f4dA"
+    },
+    "delivery_path": {
+        "switch_path": [
+            5,
+            6,
+            2,
+            1,
+            3,
+            4
+        ],
+        "hops": [
+            {
+                "switch": 5,
+                "switch_name": "LINE2-ACC-SW5-\u4e8c\u4ea7\u7ebf\u63a5\u5165",
+                "ingress_port": 10,
+                "egress_port": 1,
+                "egress_kind": "switch_link",
+                "link_id": "L-B6-SW5",
+                "next_switch": 6
+            },
+            {
+                "switch": 6,
+                "switch_name": "BACKUP-AGG-SW6-\u5907\u7528\u6c47\u805a",
+                "ingress_port": 2,
+                "egress_port": 1,
+                "egress_kind": "switch_link",
+                "link_id": "L-AGG-B6",
+                "next_switch": 2
+            },
+            {
+                "switch": 2,
+                "switch_name": "LINE1-AGG-SW2-\u4e00\u4ea7\u7ebf\u6c47\u805a",
+                "ingress_port": 3,
+                "egress_port": 1,
+                "egress_kind": "switch_link",
+                "link_id": "L-ROOT-A",
+                "next_switch": 1
+            },
+            {
+                "switch": 1,
+                "switch_name": "ROOT-SW1-\u5382\u6838\u5fc3\u6839\u6865",
+                "ingress_port": 1,
+                "egress_port": 2,
+                "egress_kind": "switch_link",
+                "link_id": "L-ROOT-B",
+                "next_switch": 3
+            },
+            {
+                "switch": 3,
+                "switch_name": "LINE2-AGG-SW3-\u4e8c\u4ea7\u7ebf\u6c47\u805a",
+                "ingress_port": 1,
+                "egress_port": 2,
+                "egress_kind": "switch_link",
+                "link_id": "L-NEW-LINE",
+                "next_switch": 4
+            },
+            {
+                "switch": 4,
+                "switch_name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165",
+                "ingress_port": 2,
+                "egress_port": 10,
+                "egress_kind": "terminal",
+                "link_id": null,
+                "next_switch": null,
+                "terminal_mac": "02:00:00:01:00:01"
+            }
+        ]
+    },
+    "hops": [
+        {
+            "seq": 1,
+            "depth": 0,
+            "switch": 5,
+            "switch_name": "LINE2-ACC-SW5-\u4e8c\u4ea7\u7ebf\u63a5\u5165",
+            "ingress": {
+                "kind": "terminal",
+                "switch": 5,
+                "port": 10,
+                "terminal_mac": "02:00:00:02:00:01",
+                "terminal_name": "T-LINE2-A-\u4e8c\u4ea7\u7ebf\u5de5\u4f4dA"
+            },
+            "learning": {
+                "mac": "02:00:00:02:00:01",
+                "port": 10,
+                "action": "refreshed",
+                "previous_port": 10
+            },
+            "destination_lookup": {
+                "mac": "02:00:00:01:00:01",
+                "found": true,
+                "port": 1,
+                "next_hop": {
+                    "type": "switch",
+                    "port": 1,
+                    "peer_switch": 6,
+                    "link_id": "L-B6-SW5"
+                }
+            },
+            "decision": "unicast",
+            "egress": [
+                {
+                    "port": 1,
+                    "method": "unicast",
+                    "kind": "switch_link",
+                    "link_id": "L-B6-SW5",
+                    "peer_switch": 6,
+                    "peer_port": 2
+                }
+            ]
+        },
+        {
+            "seq": 2,
+            "depth": 1,
+            "switch": 6,
+            "switch_name": "BACKUP-AGG-SW6-\u5907\u7528\u6c47\u805a",
+            "ingress": {
+                "kind": "switch_link",
+                "switch": 6,
+                "port": 2,
+                "link_id": "L-B6-SW5",
+                "peer_switch": 5,
+                "peer_port": 1
+            },
+            "learning": {
+                "mac": "02:00:00:02:00:01",
+                "port": 2,
+                "action": "refreshed",
+                "previous_port": 2
+            },
+            "destination_lookup": {
+                "mac": "02:00:00:01:00:01",
+                "found": true,
+                "port": 1,
+                "next_hop": {
+                    "type": "switch",
+                    "port": 1,
+                    "peer_switch": 2,
+                    "link_id": "L-AGG-B6"
+                }
+            },
+            "decision": "unicast",
+            "egress": [
+                {
+                    "port": 1,
+                    "method": "unicast",
+                    "kind": "switch_link",
+                    "link_id": "L-AGG-B6",
+                    "peer_switch": 2,
+                    "peer_port": 3
+                }
+            ]
+        },
+        {
+            "seq": 3,
+            "depth": 2,
+            "switch": 2,
+            "switch_name": "LINE1-AGG-SW2-\u4e00\u4ea7\u7ebf\u6c47\u805a",
+            "ingress": {
+                "kind": "switch_link",
+                "switch": 2,
+                "port": 3,
+                "link_id": "L-AGG-B6",
+                "peer_switch": 6,
+                "peer_port": 1
+            },
+            "learning": {
+                "mac": "02:00:00:02:00:01",
+                "port": 3,
+                "action": "refreshed",
+                "previous_port": 3
+            },
+            "destination_lookup": {
+                "mac": "02:00:00:01:00:01",
+                "found": true,
+                "port": 1,
+                "next_hop": {
+                    "type": "switch",
+                    "port": 1,
+                    "peer_switch": 1,
+                    "link_id": "L-ROOT-A"
+                }
+            },
+            "decision": "unicast",
+            "egress": [
+                {
+                    "port": 1,
+                    "method": "unicast",
+                    "kind": "switch_link",
+                    "link_id": "L-ROOT-A",
+                    "peer_switch": 1,
+                    "peer_port": 1
+                }
+            ]
+        },
+        {
+            "seq": 4,
+            "depth": 3,
+            "switch": 1,
+            "switch_name": "ROOT-SW1-\u5382\u6838\u5fc3\u6839\u6865",
+            "ingress": {
+                "kind": "switch_link",
+                "switch": 1,
+                "port": 1,
+                "link_id": "L-ROOT-A",
+                "peer_switch": 2,
+                "peer_port": 1
+            },
+            "learning": {
+                "mac": "02:00:00:02:00:01",
+                "port": 1,
+                "action": "learned",
+                "previous_port": null
+            },
+            "destination_lookup": {
+                "mac": "02:00:00:01:00:01",
+                "found": true,
+                "port": 2,
+                "next_hop": {
+                    "type": "switch",
+                    "port": 2,
+                    "peer_switch": 3,
+                    "link_id": "L-ROOT-B"
+                }
+            },
+            "decision": "unicast",
+            "egress": [
+                {
+                    "port": 2,
+                    "method": "unicast",
+                    "kind": "switch_link",
+                    "link_id": "L-ROOT-B",
+                    "peer_switch": 3,
+                    "peer_port": 1
+                }
+            ]
+        },
+        {
+            "seq": 5,
+            "depth": 4,
+            "switch": 3,
+            "switch_name": "LINE2-AGG-SW3-\u4e8c\u4ea7\u7ebf\u6c47\u805a",
+            "ingress": {
+                "kind": "switch_link",
+                "switch": 3,
+                "port": 1,
+                "link_id": "L-ROOT-B",
+                "peer_switch": 1,
+                "peer_port": 2
+            },
+            "learning": {
+                "mac": "02:00:00:02:00:01",
+                "port": 1,
+                "action": "learned",
+                "previous_port": null
+            },
+            "destination_lookup": {
+                "mac": "02:00:00:01:00:01",
+                "found": true,
+                "port": 2,
+                "next_hop": {
+                    "type": "switch",
+                    "port": 2,
+                    "peer_switch": 4,
+                    "link_id": "L-NEW-LINE"
+                }
+            },
+            "decision": "unicast",
+            "egress": [
+                {
+                    "port": 2,
+                    "method": "unicast",
+                    "kind": "switch_link",
+                    "link_id": "L-NEW-LINE",
+                    "peer_switch": 4,
+                    "peer_port": 2
+                }
+            ]
+        },
+        {
+            "seq": 6,
+            "depth": 5,
+            "switch": 4,
+            "switch_name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165",
+            "ingress": {
+                "kind": "switch_link",
+                "switch": 4,
+                "port": 2,
+                "link_id": "L-NEW-LINE",
+                "peer_switch": 3,
+                "peer_port": 2
+            },
+            "learning": {
+                "mac": "02:00:00:02:00:01",
+                "port": 2,
+                "action": "learned",
+                "previous_port": null
+            },
+            "destination_lookup": {
+                "mac": "02:00:00:01:00:01",
+                "found": true,
+                "port": 10,
+                "next_hop": {
+                    "type": "terminal",
+                    "port": 10,
+                    "mac": "02:00:00:01:00:01"
+                }
+            },
+            "decision": "unicast",
+            "egress": [
+                {
+                    "port": 10,
+                    "method": "unicast",
+                    "kind": "terminal",
+                    "terminal_mac": "02:00:00:01:00:01",
+                    "terminal_name": "T-LINE1-A-\u4e00\u4ea7\u7ebf\u5de5\u4f4dA"
+                }
+            ]
+        }
+    ],
+    "flood_ports": [],
+    "summary": {
+        "hops_processed": 6,
+        "unicast_hops": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+        ],
+        "flood_hops": [],
+        "flood_port_count": 0,
+        "learn_events": [
+            {
+                "switch": 5,
+                "mac": "02:00:00:02:00:01",
+                "port": 10,
+                "action": "refreshed",
+                "previous_port": 10
+            },
+            {
+                "switch": 6,
+                "mac": "02:00:00:02:00:01",
+                "port": 2,
+                "action": "refreshed",
+                "previous_port": 2
+            },
+            {
+                "switch": 2,
+                "mac": "02:00:00:02:00:01",
+                "port": 3,
+                "action": "refreshed",
+                "previous_port": 3
+            },
+            {
+                "switch": 1,
+                "mac": "02:00:00:02:00:01",
+                "port": 1,
+                "action": "learned",
+                "previous_port": null
+            },
+            {
+                "switch": 3,
+                "mac": "02:00:00:02:00:01",
+                "port": 1,
+                "action": "learned",
+                "previous_port": null
+            },
+            {
+                "switch": 4,
+                "mac": "02:00:00:02:00:01",
+                "port": 2,
+                "action": "learned",
+                "previous_port": null
+            }
+        ]
+    },
+    "mac_tables": {
+        "frame_seq": 5,
+        "tables": {
+            "1": [
+                {
+                    "mac": "02:00:00:02:00:01",
+                    "port": 1,
+                    "kind": "switch_link",
+                    "peer_switch": 2,
+                    "link_id": "L-ROOT-A",
+                    "terminal_mac": null,
+                    "learned_frame": 5,
+                    "hit_count": 0
+                },
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 2,
+                    "kind": "switch_link",
+                    "peer_switch": 3,
+                    "link_id": "L-ROOT-B",
+                    "terminal_mac": null,
+                    "learned_frame": 4,
+                    "hit_count": 1
+                }
+            ],
+            "2": [
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 1,
+                    "kind": "switch_link",
+                    "peer_switch": 1,
+                    "link_id": "L-ROOT-A",
+                    "terminal_mac": null,
+                    "learned_frame": 4,
+                    "hit_count": 1
+                },
+                {
+                    "mac": "02:00:00:02:00:01",
+                    "port": 3,
+                    "kind": "switch_link",
+                    "peer_switch": 6,
+                    "link_id": "L-AGG-B6",
+                    "terminal_mac": null,
+                    "learned_frame": 5,
+                    "hit_count": 2
+                }
+            ],
+            "3": [
+                {
+                    "mac": "02:00:00:02:00:01",
+                    "port": 1,
+                    "kind": "switch_link",
+                    "peer_switch": 1,
+                    "link_id": "L-ROOT-B",
+                    "terminal_mac": null,
+                    "learned_frame": 5,
+                    "hit_count": 0
+                },
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 2,
+                    "kind": "switch_link",
+                    "peer_switch": 4,
+                    "link_id": "L-NEW-LINE",
+                    "terminal_mac": null,
+                    "learned_frame": 4,
+                    "hit_count": 1
+                }
+            ],
+            "4": [
+                {
+                    "mac": "02:00:00:02:00:01",
+                    "port": 2,
+                    "kind": "switch_link",
+                    "peer_switch": 3,
+                    "link_id": "L-NEW-LINE",
+                    "terminal_mac": null,
+                    "learned_frame": 5,
+                    "hit_count": 0
+                },
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 10,
+                    "kind": "terminal",
+                    "peer_switch": null,
+                    "link_id": null,
+                    "terminal_mac": "02:00:00:01:00:01",
+                    "learned_frame": 4,
+                    "hit_count": 2
+                }
+            ],
+            "5": [
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 1,
+                    "kind": "switch_link",
+                    "peer_switch": 6,
+                    "link_id": "L-B6-SW5",
+                    "terminal_mac": null,
+                    "learned_frame": 4,
+                    "hit_count": 2
+                },
+                {
+                    "mac": "02:00:00:02:00:01",
+                    "port": 10,
+                    "kind": "terminal",
+                    "peer_switch": null,
+                    "link_id": null,
+                    "terminal_mac": "02:00:00:02:00:01",
+                    "learned_frame": 5,
+                    "hit_count": 2
+                }
+            ],
+            "6": [
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 1,
+                    "kind": "switch_link",
+                    "peer_switch": 2,
+                    "link_id": "L-AGG-B6",
+                    "terminal_mac": null,
+                    "learned_frame": 4,
+                    "hit_count": 2
+                },
+                {
+                    "mac": "02:00:00:02:00:01",
+                    "port": 2,
+                    "kind": "switch_link",
+                    "peer_switch": 5,
+                    "link_id": "L-B6-SW5",
+                    "terminal_mac": null,
+                    "learned_frame": 5,
+                    "hit_count": 2
+                }
+            ],
+            "7": [
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 1,
+                    "kind": "switch_link",
+                    "peer_switch": 5,
+                    "link_id": "L-WH-UPLINK",
+                    "terminal_mac": null,
+                    "learned_frame": 1,
+                    "hit_count": 0
+                }
+            ]
+        }
+    },
+    "tree_epoch": {
+        "root": 1,
+        "tree_link_ids": [
+            "L-AGG-B6",
+            "L-B6-SW5",
+            "L-NEW-LINE",
+            "L-ROOT-A",
+            "L-ROOT-B",
+            "L-WH-UPLINK"
+        ],
+        "links_down": [
+            "L-OLD-LINE"
+        ]
+    }
+}
+[HTTP 200]
+
+==================== 11. 恢复旧线 L-OLD-LINE：树回到原形态，MAC 表再次按新规范下一跳调和 ====================
+
+$ POST /api/links/L-OLD-LINE/restore
+{
+    "action": "restore",
+    "link_id": "L-OLD-LINE",
+    "changed": true,
+    "link": {
+        "id": "L-OLD-LINE",
+        "cost": 1,
+        "up": true,
+        "tree": true,
+        "a": {
+            "switch": 2,
+            "switch_name": "LINE1-AGG-SW2-\u4e00\u4ea7\u7ebf\u6c47\u805a",
+            "port": 2
+        },
+        "b": {
+            "switch": 4,
+            "switch_name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165",
+            "port": 1
+        }
+    },
+    "tree": {
+        "root": 1,
+        "rule": "min(total_cost_to_root); tie -> (upstream_switch_id asc, local_port asc)",
+        "edge_count": 6,
+        "edges": [
+            {
+                "link_id": "L-AGG-B6",
+                "cost": 1,
+                "a": {
+                    "switch": 2,
+                    "port": 3
+                },
+                "b": {
+                    "switch": 6,
+                    "port": 1
+                }
+            },
+            {
+                "link_id": "L-B6-SW5",
+                "cost": 1,
+                "a": {
+                    "switch": 6,
+                    "port": 2
+                },
+                "b": {
+                    "switch": 5,
+                    "port": 1
+                }
+            },
+            {
+                "link_id": "L-OLD-LINE",
+                "cost": 1,
+                "a": {
+                    "switch": 2,
+                    "port": 2
+                },
+                "b": {
+                    "switch": 4,
+                    "port": 1
+                }
+            },
+            {
+                "link_id": "L-ROOT-A",
+                "cost": 2,
+                "a": {
+                    "switch": 1,
+                    "port": 1
+                },
+                "b": {
+                    "switch": 2,
+                    "port": 1
+                }
+            },
+            {
+                "link_id": "L-ROOT-B",
+                "cost": 2,
+                "a": {
+                    "switch": 1,
+                    "port": 2
+                },
+                "b": {
+                    "switch": 3,
+                    "port": 1
+                }
+            },
+            {
+                "link_id": "L-WH-UPLINK",
+                "cost": 1,
+                "a": {
+                    "switch": 5,
+                    "port": 3
+                },
+                "b": {
+                    "switch": 7,
+                    "port": 1
+                }
+            }
+        ],
+        "switches": {
+            "1": {
+                "id": 1,
+                "name": "ROOT-SW1-\u5382\u6838\u5fc3\u6839\u6865",
+                "root_cost": 0,
+                "root_port": null,
+                "root_via": null,
+                "parent_link": null,
+                "tree_ports": [
+                    1,
+                    2
+                ],
+                "blocked_ports": [],
+                "children": [
+                    2,
+                    3
+                ]
+            },
+            "2": {
+                "id": 2,
+                "name": "LINE1-AGG-SW2-\u4e00\u4ea7\u7ebf\u6c47\u805a",
+                "root_cost": 2,
+                "root_port": 1,
+                "root_via": 1,
+                "parent_link": "L-ROOT-A",
+                "tree_ports": [
+                    1,
+                    2,
+                    3
+                ],
+                "blocked_ports": [],
+                "children": [
+                    4,
+                    6
+                ]
+            },
+            "3": {
+                "id": 3,
+                "name": "LINE2-AGG-SW3-\u4e8c\u4ea7\u7ebf\u6c47\u805a",
+                "root_cost": 2,
+                "root_port": 1,
+                "root_via": 1,
+                "parent_link": "L-ROOT-B",
+                "tree_ports": [
+                    1
+                ],
+                "blocked_ports": [
+                    2,
+                    3
+                ],
+                "children": []
+            },
+            "4": {
+                "id": 4,
+                "name": "LINE1-ACC-SW4-\u4e00\u4ea7\u7ebf\u63a5\u5165",
+                "root_cost": 3,
+                "root_port": 1,
+                "root_via": 2,
+                "parent_link": "L-OLD-LINE",
+                "tree_ports": [
+                    1
+                ],
+                "blocked_ports": [
+                    2
+                ],
+                "children": []
+            },
+            "5": {
+                "id": 5,
+                "name": "LINE2-ACC-SW5-\u4e8c\u4ea7\u7ebf\u63a5\u5165",
+                "root_cost": 4,
+                "root_port": 1,
+                "root_via": 6,
+                "parent_link": "L-B6-SW5",
+                "tree_ports": [
+                    1,
+                    3
+                ],
+                "blocked_ports": [
+                    2
+                ],
+                "children": [
+                    7
+                ]
+            },
+            "6": {
+                "id": 6,
+                "name": "BACKUP-AGG-SW6-\u5907\u7528\u6c47\u805a",
+                "root_cost": 3,
+                "root_port": 1,
+                "root_via": 2,
+                "parent_link": "L-AGG-B6",
+                "tree_ports": [
+                    1,
+                    2
+                ],
+                "blocked_ports": [],
+                "children": [
+                    5
+                ]
+            },
+            "7": {
+                "id": 7,
+                "name": "WH-ACC-SW7-\u4ed3\u50a8\u63a5\u5165",
+                "root_cost": 5,
+                "root_port": 1,
+                "root_via": 5,
+                "parent_link": "L-WH-UPLINK",
+                "tree_ports": [
+                    1
+                ],
+                "blocked_ports": [],
+                "children": []
+            }
+        }
+    },
+    "reconciliation": {
+        "kept": [
+            {
+                "switch": 1,
+                "mac": "02:00:00:02:00:01",
+                "port": 1,
+                "next_hop": {
+                    "type": "switch",
+                    "port": 1,
+                    "peer_switch": 2,
+                    "link_id": "L-ROOT-A"
+                }
+            },
+            {
+                "switch": 2,
+                "mac": "02:00:00:02:00:01",
+                "port": 3,
+                "next_hop": {
+                    "type": "switch",
+                    "port": 3,
+                    "peer_switch": 6,
+                    "link_id": "L-AGG-B6"
+                }
+            },
+            {
+                "switch": 3,
+                "mac": "02:00:00:02:00:01",
+                "port": 1,
+                "next_hop": {
+                    "type": "switch",
+                    "port": 1,
+                    "peer_switch": 1,
+                    "link_id": "L-ROOT-B"
+                }
+            },
+            {
+                "switch": 4,
+                "mac": "02:00:00:01:00:01",
+                "port": 10,
+                "next_hop": {
+                    "type": "terminal",
+                    "port": 10,
+                    "mac": "02:00:00:01:00:01"
+                }
+            },
+            {
+                "switch": 5,
+                "mac": "02:00:00:01:00:01",
+                "port": 1,
+                "next_hop": {
+                    "type": "switch",
+                    "port": 1,
+                    "peer_switch": 6,
+                    "link_id": "L-B6-SW5"
+                }
+            },
+            {
+                "switch": 5,
+                "mac": "02:00:00:02:00:01",
+                "port": 10,
+                "next_hop": {
+                    "type": "terminal",
+                    "port": 10,
+                    "mac": "02:00:00:02:00:01"
+                }
+            },
+            {
+                "switch": 6,
+                "mac": "02:00:00:01:00:01",
+                "port": 1,
+                "next_hop": {
+                    "type": "switch",
+                    "port": 1,
+                    "peer_switch": 2,
+                    "link_id": "L-AGG-B6"
+                }
+            },
+            {
+                "switch": 6,
+                "mac": "02:00:00:02:00:01",
+                "port": 2,
+                "next_hop": {
+                    "type": "switch",
+                    "port": 2,
+                    "peer_switch": 5,
+                    "link_id": "L-B6-SW5"
+                }
+            },
+            {
+                "switch": 7,
+                "mac": "02:00:00:01:00:01",
+                "port": 1,
+                "next_hop": {
+                    "type": "switch",
+                    "port": 1,
+                    "peer_switch": 5,
+                    "link_id": "L-WH-UPLINK"
+                }
+            }
+        ],
+        "removed": [
+            {
+                "switch": 1,
+                "mac": "02:00:00:01:00:01",
+                "old_port": 2,
+                "old_next_hop": {
+                    "type": "switch",
+                    "port": 2,
+                    "peer_switch": 3,
+                    "link_id": "L-ROOT-B"
+                },
+                "expected_port": 1,
+                "new_next_hop": {
+                    "type": "switch",
+                    "port": 1,
+                    "peer_switch": 2,
+                    "link_id": "L-ROOT-A"
+                },
+                "reason": "next_hop_changed"
+            },
+            {
+                "switch": 2,
+                "mac": "02:00:00:01:00:01",
+                "old_port": 1,
+                "old_next_hop": {
+                    "type": "switch",
+                    "port": 1,
+                    "peer_switch": 1,
+                    "link_id": "L-ROOT-A"
+                },
+                "expected_port": 2,
+                "new_next_hop": {
+                    "type": "switch",
+                    "port": 2,
+                    "peer_switch": 4,
+                    "link_id": "L-OLD-LINE"
+                },
+                "reason": "next_hop_changed"
+            },
+            {
+                "switch": 3,
+                "mac": "02:00:00:01:00:01",
+                "old_port": 2,
+                "old_next_hop": {
+                    "type": "switch",
+                    "port": 2,
+                    "peer_switch": 4,
+                    "link_id": "L-NEW-LINE"
+                },
+                "expected_port": 1,
+                "new_next_hop": {
+                    "type": "switch",
+                    "port": 1,
+                    "peer_switch": 1,
+                    "link_id": "L-ROOT-B"
+                },
+                "reason": "next_hop_changed"
+            },
+            {
+                "switch": 4,
+                "mac": "02:00:00:02:00:01",
+                "old_port": 2,
+                "old_next_hop": {
+                    "type": "switch",
+                    "port": 2,
+                    "peer_switch": 3,
+                    "link_id": "L-NEW-LINE"
+                },
+                "expected_port": 1,
+                "new_next_hop": {
+                    "type": "switch",
+                    "port": 1,
+                    "peer_switch": 2,
+                    "link_id": "L-OLD-LINE"
+                },
+                "reason": "next_hop_changed"
+            }
+        ],
+        "kept_count": 9,
+        "removed_count": 4
+    },
+    "mac_table": {
+        "frame_seq": 5,
+        "tables": {
+            "1": [
+                {
+                    "mac": "02:00:00:02:00:01",
+                    "port": 1,
+                    "kind": "switch_link",
+                    "peer_switch": 2,
+                    "link_id": "L-ROOT-A",
+                    "terminal_mac": null,
+                    "learned_frame": 5,
+                    "hit_count": 0
+                }
+            ],
+            "2": [
+                {
+                    "mac": "02:00:00:02:00:01",
+                    "port": 3,
+                    "kind": "switch_link",
+                    "peer_switch": 6,
+                    "link_id": "L-AGG-B6",
+                    "terminal_mac": null,
+                    "learned_frame": 5,
+                    "hit_count": 2
+                }
+            ],
+            "3": [
+                {
+                    "mac": "02:00:00:02:00:01",
+                    "port": 1,
+                    "kind": "switch_link",
+                    "peer_switch": 1,
+                    "link_id": "L-ROOT-B",
+                    "terminal_mac": null,
+                    "learned_frame": 5,
+                    "hit_count": 0
+                }
+            ],
+            "4": [
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 10,
+                    "kind": "terminal",
+                    "peer_switch": null,
+                    "link_id": null,
+                    "terminal_mac": "02:00:00:01:00:01",
+                    "learned_frame": 4,
+                    "hit_count": 2
+                }
+            ],
+            "5": [
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 1,
+                    "kind": "switch_link",
+                    "peer_switch": 6,
+                    "link_id": "L-B6-SW5",
+                    "terminal_mac": null,
+                    "learned_frame": 4,
+                    "hit_count": 2
+                },
+                {
+                    "mac": "02:00:00:02:00:01",
+                    "port": 10,
+                    "kind": "terminal",
+                    "peer_switch": null,
+                    "link_id": null,
+                    "terminal_mac": "02:00:00:02:00:01",
+                    "learned_frame": 5,
+                    "hit_count": 2
+                }
+            ],
+            "6": [
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 1,
+                    "kind": "switch_link",
+                    "peer_switch": 2,
+                    "link_id": "L-AGG-B6",
+                    "terminal_mac": null,
+                    "learned_frame": 4,
+                    "hit_count": 2
+                },
+                {
+                    "mac": "02:00:00:02:00:01",
+                    "port": 2,
+                    "kind": "switch_link",
+                    "peer_switch": 5,
+                    "link_id": "L-B6-SW5",
+                    "terminal_mac": null,
+                    "learned_frame": 5,
+                    "hit_count": 2
+                }
+            ],
+            "7": [
+                {
+                    "mac": "02:00:00:01:00:01",
+                    "port": 1,
+                    "kind": "switch_link",
+                    "peer_switch": 5,
+                    "link_id": "L-WH-UPLINK",
+                    "terminal_mac": null,
+                    "learned_frame": 1,
+                    "hit_count": 0
+                }
+            ]
+        }
+    }
+}
+[HTTP 200]
+
+==================== 12. 查看各交换机 MAC 学习表（含 hit_count，可核对命中情况） ====================
+
+$ GET /api/mac-table
+{
+    "frame_seq": 5,
+    "tables": {
+        "1": [
+            {
+                "mac": "02:00:00:02:00:01",
+                "port": 1,
+                "kind": "switch_link",
+                "peer_switch": 2,
+                "link_id": "L-ROOT-A",
+                "terminal_mac": null,
+                "learned_frame": 5,
+                "hit_count": 0
+            }
+        ],
+        "2": [
+            {
+                "mac": "02:00:00:02:00:01",
+                "port": 3,
+                "kind": "switch_link",
+                "peer_switch": 6,
+                "link_id": "L-AGG-B6",
+                "terminal_mac": null,
+                "learned_frame": 5,
+                "hit_count": 2
+            }
+        ],
+        "3": [
+            {
+                "mac": "02:00:00:02:00:01",
+                "port": 1,
+                "kind": "switch_link",
+                "peer_switch": 1,
+                "link_id": "L-ROOT-B",
+                "terminal_mac": null,
+                "learned_frame": 5,
+                "hit_count": 0
+            }
+        ],
+        "4": [
+            {
+                "mac": "02:00:00:01:00:01",
+                "port": 10,
+                "kind": "terminal",
+                "peer_switch": null,
+                "link_id": null,
+                "terminal_mac": "02:00:00:01:00:01",
+                "learned_frame": 4,
+                "hit_count": 2
+            }
+        ],
+        "5": [
+            {
+                "mac": "02:00:00:01:00:01",
+                "port": 1,
+                "kind": "switch_link",
+                "peer_switch": 6,
+                "link_id": "L-B6-SW5",
+                "terminal_mac": null,
+                "learned_frame": 4,
+                "hit_count": 2
+            },
+            {
+                "mac": "02:00:00:02:00:01",
+                "port": 10,
+                "kind": "terminal",
+                "peer_switch": null,
+                "link_id": null,
+                "terminal_mac": "02:00:00:02:00:01",
+                "learned_frame": 5,
+                "hit_count": 2
+            }
+        ],
+        "6": [
+            {
+                "mac": "02:00:00:01:00:01",
+                "port": 1,
+                "kind": "switch_link",
+                "peer_switch": 2,
+                "link_id": "L-AGG-B6",
+                "terminal_mac": null,
+                "learned_frame": 4,
+                "hit_count": 2
+            },
+            {
+                "mac": "02:00:00:02:00:01",
+                "port": 2,
+                "kind": "switch_link",
+                "peer_switch": 5,
+                "link_id": "L-B6-SW5",
+                "terminal_mac": null,
+                "learned_frame": 5,
+                "hit_count": 2
+            }
+        ],
+        "7": [
+            {
+                "mac": "02:00:00:01:00:01",
+                "port": 1,
+                "kind": "switch_link",
+                "peer_switch": 5,
+                "link_id": "L-WH-UPLINK",
+                "terminal_mac": null,
+                "learned_frame": 1,
+                "hit_count": 0
+            }
+        ]
+    }
+}
+[HTTP 200]
+
+==================== 试跑结束 ====================
+自动化断言（含本脚本同款场景与 tie-break 单测）：
+  python3 scripts/self_test.py
+或在容器内：
+  docker compose run --rm app python scripts/self_test.py
